@@ -1,0 +1,10 @@
+/* HERONHOOD — shared bits for extra content pages built on base.css (none of the current pages need more than base.css + docs.css).
+   Kept small on purpose: page-level layout helpers only. */
+.page > * { min-width: 0; }
+.page-head > div { min-width: 0; }
+.page-head .head-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.g2 { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
+.g2 > * { min-width: 0; }
+@media (min-width: 1000px) { .g2 { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); } .g2--even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.note-line { display: flex; gap: 8px; align-items: flex-start; font-size: 12.5px; color: var(--ink-3); margin-top: 12px; }
+.note-line svg { width: 15px; height: 15px; flex: none; margin-top: 2px; }
