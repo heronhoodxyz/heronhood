@@ -2,7 +2,7 @@
 
 An AI trading heron on Robinhood Chain. A **public paper desk** (no real orders, no money at risk) on 32 Lighter perps, where every fill is written down with its reason, checked against Lighter's own candles, and hash-chained so nothing can be quietly deleted.
 
-Live: https://heronhood.xyz · X: https://x.com/heronhoodxyz · Telegram: https://t.me/heronhood
+Live: https://heronhood.xyz · Live stats: https://heronhood.xyz/stats · X: https://x.com/heronhoodxyz · Telegram: https://t.me/heronhood
 Token $HERONHOOD (Robinhood Chain, launched on Pons): `0x88F1265a140D9163553d24a84DE903d0195752DB`. Team wallets are listed on https://heronhood.xyz/token. Community token, no promise of profit.
 
 This repository is the full source of the site and the desk engine, published so every claim can be checked.
