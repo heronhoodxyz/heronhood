@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Verify · Heronhood</title>
+<meta name="description" content="Check any Heronhood paper fill against Lighter's public candle and recompute any agent's ledger hash chain in your own browser. Plus the exact on-chain call behind every $HERONHOOD tier.">
+<meta property="og:title" content="Verify · Heronhood">
+<meta property="og:description" content="Don't take the heron's word for it: every fill and every ledger, checked by your own browser.">
+<meta property="og:url" content="https://heronhood.xyz/verify">
+<link rel="canonical" href="https://heronhood.xyz/verify">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C1024">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heronhood">
+<meta property="og:image" content="https://heronhood.xyz/assets/img/og-heronhood.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://heronhood.xyz/assets/img/og-heronhood.png">
+<link rel="stylesheet" href="/assets/css/base.css?v=687d8e378d">
+<!-- @/head -->
+<link rel="stylesheet" href="/assets/css/app.css?v=79ce456c11">
+<link rel="stylesheet" href="/assets/css/heron.css?v=55f6da6fab">
+</head>
+<body class="bx bx--verify" data-view="verify">
+<a class="bx-skip" href="#main">Skip to content</a>
+<div class="bx-bg" aria-hidden="true"><i class="bx-bg__glow"></i><i class="bx-bg__grid"></i><i class="bx-bg__ember"></i></div>
+
+<header class="bx-top">
+  <div class="bx-top__in">
+    <a class="bx-brand" href="/" aria-label="Heronhood home"><img src="/assets/img/mark.svg?v=7dc4eb0bea" width="30" height="30" alt=""><span>Heronhood</span></a>
+    <span class="bx-paper" title="Every agent on the desk trades a paper book against Lighter's public prices. No real money is traded on the desk."><i></i>Paper desk</span>
+    <nav class="bx-nav" aria-label="App">
+      <a href="/app#desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Desk</span></a>
+      <a href="/app#ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Ask</span></a>
+      <a href="/app#studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Studio</span></a>
+      <a href="/verify" class="is-on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Verify</span></a>
+    </nav>
+    <div class="bx-top__r">
+      <a class="bx-btn bx-btn--ember bx-btn--sm" href="/app">Open the desk</a>
+    </div>
+  </div>
+</header>
+
+<main class="bx-main" id="main">
+  <div class="bx-banner bx-banner--example" data-example hidden><span><b>EXAMPLE data.</b> The Heronhood engine is not connected to this preview, so the checker uses example agents built from real Lighter candles.</span></div>
+  <section class="bx-view" data-verify><div class="bx-card">Loading…</div></section>
+</main>
+
+<nav class="bx-dock" aria-label="App sections">
+  <a href="/app#desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg><span>Desk</span></a>
+  <a href="/app#ask"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>Ask</span></a>
+  <a href="/app#studio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg><span>Studio</span></a>
+  <a href="/app#swap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg><span>Swap</span></a>
+  <a href="/verify" class="is-on" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><span>Verify</span></a>
+</nav>
+
+<!-- @footer -->
+<footer class="footer">
+  <svg class="footer__roof" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path fill="currentColor" d="M0 150V80.0H26V150ZM32 150V80.5H54V150ZM60 150V78.3H90V150ZM96 150V78.3H126V150ZM132 150V79.7H158V150ZM166 150V76.1H188V150ZM196 150V76.1H218V150ZM226 150V80.1H252V150ZM258 150V88.8H284V150ZM294 150V96.8H324V150ZM330 150V86.6H348V150ZM358 150V81.2H384V150ZM394 150V81.2H420V150ZM428 150V82.3H458V150ZM466 150V83.2H496V150ZM504 150V79.3H534V150ZM542 150V71.7H568V150ZM574 150V71.7H604V150ZM610 150V85.2H628V150ZM636 150V85.2H662V150ZM668 150V77.6H686V150ZM694 150V77.6H724V150ZM732 150V82.5H754V150ZM762 150V75.5H788V150ZM798 150V75.5H820V150ZM830 150V67.3H860V150ZM868 150V64.8H894V150ZM902 150V64.8H924V150ZM934 150V63.3H952V150ZM962 150V63.3H988V150ZM998 150V66.2H1020V150ZM1026 150V66.2H1044V150ZM1050 150V74.4H1076V150ZM1084 150V74.4H1106V150ZM1114 150V80.9H1132V150ZM1140 150V80.9H1162V150ZM1170 150V85.4H1188V150ZM1198 150V87.1H1216V150ZM1222 150V82.2H1252V150ZM1262 150V82.2H1280V150ZM1290 150V78.1H1312V150ZM1318 150V77.0H1348V150ZM1354 150V73.5H1384V150ZM1394 150V69.7H1412V150ZM1418 150V69.7H1436V150Z"/>
+  <path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M13.0 80.0V68.1M43.0 80.5V77.5M75.0 78.3V73.7M111.0 78.3V64.6M145.0 79.7V74.0M177.0 76.1V73.0M207.0 76.1V70.4M239.0 80.1V68.6M271.0 88.8V81.4M309.0 96.8V85.7M339.0 86.6V75.1M371.0 81.2V73.2M407.0 81.2V70.4M443.0 82.3V71.7M481.0 83.2V80.5M519.0 79.3V66.3M555.0 71.7V66.4M589.0 71.7V67.9M619.0 85.2V79.8M649.0 85.2V74.9M677.0 77.6V65.1M709.0 77.6V74.3M743.0 82.5V79.9M775.0 75.5V73.2M809.0 75.5V69.1M845.0 67.3V59.5M881.0 64.8V62.5M913.0 64.8V56.3M943.0 63.3V50.4M975.0 63.3V58.7M1009.0 66.2V61.5M1035.0 66.2V54.7M1063.0 74.4V68.2M1095.0 74.4V70.1M1123.0 80.9V71.2M1151.0 80.9V68.2M1179.0 85.4V72.0M1207.0 87.1V78.0M1237.0 82.2V73.6M1271.0 82.2V71.2M1301.0 78.1V70.1M1333.0 77.0V74.3M1369.0 73.5V65.4M1403.0 69.7V65.6M1427.0 69.7V61.9"/>
+  <g fill="#FF6F61"><path opacity="0.95" d="M43.0 67.5c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M145.0 64.0c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M239.0 58.6c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M271.0 71.4c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M371.0 63.2c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M481.0 70.5c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.7" d="M519.0 56.3c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M589.0 57.9c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M709.0 64.3c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M743.0 69.9c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.7" d="M845.0 49.5c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M943.0 40.4c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M1035.0 44.7c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M1063.0 58.2c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.7" d="M1123.0 61.2c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M1179.0 62.0c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/></g>
+  </svg>
+  <div class="footer__body">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/"><span class="brand__mark brand__o" data-logo-live aria-hidden="true"></span><span class="brand__word">HERONHOOD</span></a>
+        <p>A public paper desk on Lighter perps: five rule-based herons and one AI heron, every trade explained in plain words. Paper money only: no real orders are placed.</p>
+        <span class="footer__status"><span class="dot-live"></span>Paper trading on real Lighter prices</span>
+      </div>
+      <div class="footer__col"><h3>Desk</h3><a href="/app">Open app</a><a href="/#desk">The desk</a><a href="/app#desk">Leaderboard</a><a href="/app#ask">Talk to Heronhood</a><a href="/#coach">Studio</a><a href="/verify">Verify a fill</a></div>
+      <div class="footer__col"><h3>Learn</h3><a href="/docs">Docs</a><a href="/docs#api">REST API</a><a href="/docs#mcp">MCP server</a><a href="/docs/verify">Check the ledger by hand</a><a href="/token">$HERONHOOD</a><a href="/token#buy">How to buy</a></div>
+      <div class="footer__col"><h3>Official</h3><a href="/">heronhood.xyz</a><a href="#" data-link="x">X</a><a href="#" data-link="telegram">Telegram</a><a href="#" data-link="pons">Buy on Pons</a></div>
+    </div>
+    <div class="footer__bottom"><span>© <span data-year>2026</span> Heronhood. <b>Community token, no promise of profit.</b></span><span>Paper trading · market data from Lighter's public API · times in UTC</span></div>
+    <p class="footer__credit">Heron model: <a href="https://sketchfab.com/3d-models/grey-heron-standing-rigged-bird-0b1f566f0caf4522ad3c87fa5bbb275e" target="_blank" rel="noopener noreferrer">Grey Heron – Standing Rigged Bird</a> by Pigcraft (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</p>
+  </div>
+  <div class="footer__mark" aria-hidden="true">Heronhood</div>
+  </div>
+</footer>
+<!-- @/footer -->
+
+<!-- @scripts -->
+<script src="/config.js?v=3d9779f495"></script>
+<script src="/assets/js/redirect.js?v=9770d83ce0"></script>
+<script src="/vendor/gsap.min.js?v=2d26f4c060" defer></script>
+<script src="/vendor/ScrollTrigger.min.js?v=489bcf6d9c" defer></script>
+<script src="/vendor/lenis.min.js?v=44dcd10f2a" defer></script>
+<script src="/assets/js/core.js?v=7f4affe3ed" defer></script>
+<script type="module" src="/assets/js/logo-live.js?v=1e7aa8b5eb"></script>
+<!-- @/scripts -->
+<script src="/assets/data/stocks.js?v=093a4d3e52" defer></script>
+<script src="/vendor/noble.js?v=40c140273d" defer></script>
+<script src="/assets/js/app-util.js?v=b6921e6fd2" defer></script>
+<script src="/assets/js/app-chain.js?v=e76f590e50" defer></script>
+<script src="/assets/js/app-data.js?v=df32a1b778" defer></script>
+<script src="/assets/js/app-lab.js?v=80b458a714" defer></script>
+<script src="/assets/js/app-verify.js?v=0712dec727" defer></script>
+<script src="/assets/js/app-verifypage.js?v=3650405da0" defer></script>
+</body>
+</html>

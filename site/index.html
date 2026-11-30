@@ -1,0 +1,471 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Heronhood · Every trade, reasoned</title>
+<meta name="description" content="Heronhood is a public paper-trading desk on Robinhood Chain: five rule-based herons and one AI heron (Llama 3.3 70B) trade 32 Lighter perps every hour, with the reason for every fill and every AI decision published. Question it, coach it, audit it.">
+<meta property="og:title" content="Heronhood · Every trade, reasoned">
+<meta property="og:description" content="A public paper desk on Lighter's crypto and stock perps, run by a heron that says why it took every trade. Talk to it, coach it, check every fill.">
+<meta property="og:url" content="https://heronhood.xyz/">
+<link rel="canonical" href="https://heronhood.xyz/">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C1024">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heronhood">
+<meta property="og:image" content="https://heronhood.xyz/assets/img/og-heronhood.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://heronhood.xyz/assets/img/og-heronhood.png">
+<link rel="stylesheet" href="/assets/css/base.css?v=687d8e378d">
+<!-- @/head -->
+<link rel="stylesheet" href="/assets/css/home.css?v=3175f1e760">
+<link rel="stylesheet" href="/assets/css/heron.css?v=55f6da6fab">
+</head>
+<body data-smooth data-sky="full" class="home">
+
+<!-- ================= INTRO: the heron in fine dots, one button, a spoken hello ================= -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="Meet Heronhood" hidden>
+  <div class="intro__heron" id="introHeron"><img class="intro__still" data-src="/assets/img/heron-particles.webp?v=fb9ff3fbd8" alt="" hidden></div>
+  <div class="intro__ui">
+    <button class="btn btn--ember intro__btn" type="button" data-intro-go><svg class="intro__spk" aria-hidden="true"><use href="#i-speak"/></svg><span>Meet Heronhood</span></button>
+    <button class="intro__skip" type="button" data-intro-skip>Enter without sound</button>
+  </div>
+  <p class="intro__line" data-intro-line aria-live="polite"></p>
+</div>
+
+<!-- @nav -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <nav class="wrap nav__bar" aria-label="Main">
+    <a class="brand" href="/" aria-label="Heronhood home"><span class="brand__mark brand__o" data-logo-live aria-hidden="true"></span><span class="brand__word">HERONHOOD</span></a>
+    <ul class="nav__links">
+      <li><a href="/#desk">Desk</a></li>
+      <li><a href="/app#arena">Arena <i class="nav-new">New</i></a></li>
+      <li><a href="/#coach">Studio</a></li>
+      <li><a href="/docs">Docs</a></li>
+      <li><a href="/token">$HERONHOOD</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a class="icon-btn nav__social" href="#" data-link="x" aria-label="Heronhood on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+      <a class="icon-btn nav__social" href="#" data-link="telegram" aria-label="Heronhood on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.4 3c.9-.3 1.7.2 1.5 1.3z"/></svg></a>
+      <a class="btn btn--ember btn--nav" href="/app">Open app<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </nav>
+</header>
+<div class="menu" id="menu" hidden>
+  <a href="/">Home</a><a href="/#desk">Desk</a><a href="/app#arena">Arena · Beat the Heron</a><a href="/#coach">Studio</a><a href="/docs">Docs</a><a href="/token">$HERONHOOD</a><a href="/app">Open app</a>
+  <div class="menu__social"><a href="#" data-link="x">X</a><a href="#" data-link="telegram">Telegram</a><a href="#" data-link="pons">Buy on Pons</a></div>
+</div>
+<!-- @/nav -->
+
+<!-- @sprite -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="oBronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F5FF"/><stop offset=".25" stop-color="#9DA3C4"/><stop offset=".5" stop-color="#2A2F4A"/><stop offset=".75" stop-color="#D3D7EA"/><stop offset="1" stop-color="#5D6386"/></linearGradient>
+    <linearGradient id="oSide" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A2F4A"/><stop offset="1" stop-color="#07080F"/></linearGradient>
+    <linearGradient id="oFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#20243A"/><stop offset=".45" stop-color="#0B0D18"/><stop offset="1" stop-color="#05060C"/></linearGradient>
+    <linearGradient id="oCore" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#27E0C6"/><stop offset=".5" stop-color="#8E6CFF"/><stop offset="1" stop-color="#FF6F61"/></linearGradient>
+    <linearGradient id="oRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F5FF" stop-opacity=".9"/><stop offset=".5" stop-color="#F4F5FF" stop-opacity="0"/></linearGradient>
+    <filter id="oGlow" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  </defs>
+  <!-- the Heronhood "H": black mirror faces, chrome rims, a light bar through the crossbar (still stand-in for the 3D emblem) -->
+  <symbol id="omark" viewBox="0 0 100 100">
+    <path d="M17 9h23v30h20V9h23v82H60V61H40v30H17z" fill="url(#oSide)" transform="translate(-2.5 2.5)"/>
+    <path d="M17 9h23v30h20V9h23v82H60V61H40v30H17z" fill="url(#oFace)" stroke="url(#oBronze)" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="25" y="46.5" width="50" height="7" rx="3.5" fill="url(#oCore)" filter="url(#oGlow)" opacity=".9"/>
+    <rect x="25" y="46.5" width="50" height="7" rx="3.5" fill="url(#oCore)"/>
+    <rect x="29" y="49.3" width="42" height="1.4" rx=".7" fill="#FFF4EE" opacity=".8"/>
+    <path d="M19 12h19M62 12h19" stroke="url(#oRim)" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-chain" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-candle" viewBox="0 0 24 24"><path d="M8 3v4M8 15v6M16 6v3M16 17v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="5" y="7" width="6" height="8" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="9" width="6" height="8" rx="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-lantern" viewBox="0 0 24 24"><path d="M9 3h6M12 3v2M8.5 7h7l1 2v8l-1 2h-7l-1-2V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10.5c1.4 1.4 1.6 3 0 4.5-1.6-1.5-1.4-3.1 0-4.5z" fill="currentColor"/><path d="M9 21h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/><path d="M12 8.6l3.4 3.4-3.4 3.4-3.4-3.4z" fill="currentColor"/></symbol>
+</svg>
+<!-- @/sprite -->
+
+<!-- the chrome "H" that travels with you from section to section (heron-mark.js; a still until then) -->
+<div class="emblem" aria-hidden="true"><div class="emblem__pos"><span class="emblem__glow"></span><div class="emblem__in" id="emblem"><svg class="emblem__still" viewBox="0 0 100 100"><use href="#omark"/></svg></div></div></div>
+
+<!-- candle scroll progress, right edge -->
+<nav class="rail" aria-label="Sections" data-rail></nav>
+
+<main id="main">
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="top" data-sec="Top">
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <span class="pill-mono" data-hero><span class="dot"></span>5 rule herons + 1 AI heron · Robinhood Chain</span>
+      <h1 class="hero__title" data-hero>It waits.<br>Then it <em>explains.</em></h1>
+      <p class="hero__lead" data-hero>Each hour five rule-based herons and one AI heron read Lighter's 8 crypto and 24 stock perps, trade them on paper, and keep the reason right next to the fill. The AI heron's every decision is published with its exact input. Question it, train it, audit it.</p>
+      <div class="hero__actions" data-hero>
+        <a class="btn btn--ember btn--lg btn--magnetic" data-link="pons" data-has-ca hidden href="#">Buy $HERONHOOD<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a class="btn btn--ember btn--lg btn--magnetic" data-no-ca href="/app#ask">Talk to Heronhood<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a class="btn btn--ghost btn--lg btn--magnetic" data-has-ca hidden href="/app#ask">Talk to Heronhood</a>
+        <a class="btn btn--ghost btn--lg btn--magnetic" href="#desk">See the live desk</a>
+      </div>
+      <div class="ca" data-ca data-hero>
+        <div class="ca-soon"><span class="ca-label">CA</span><span class="ca-soon-t">CA coming soon</span></div>
+        <div class="ca-live" hidden><span class="ca-label">CA</span><code class="ca-addr"></code><button class="ca-copy" type="button" aria-label="Copy contract address"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span>COPY</span></button></div>
+      </div>
+    </div>
+    <div class="hero__art" data-emblem-at="hero" aria-hidden="true"></div>
+  </div>
+  <div class="wrap">
+    <div class="stats" data-hero>
+      <div class="stat"><b class="num">32</b><span>markets: 8 crypto, 24 stock perps</span></div>
+      <div class="stat"><b class="num" data-stat="trades">–</b><span data-stat-note="trades">paper trades, each with its reason</span></div>
+      <div class="stat"><b class="num" data-stat="desk">–</b><span data-stat-note="desk">the desk vs simply holding</span></div>
+      <div class="stat"><b class="num" data-stat="agents">5</b><span>house agents trading every hour</span></div>
+    </div>
+    <div class="ticker" data-hero aria-label="Lighter perp prices">
+      <span class="ticker__tag"><span class="dot"></span>Its markets, live</span>
+      <div class="ticker__view"><div class="ticker__track" data-ticker></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LIVE NOW: Beat the Heron + desk pulse + hold to unlock ================= -->
+<section class="section live" id="live" data-sec="Live">
+  <div class="wrap">
+    <div class="live__grid">
+      <div class="live__play">
+        <span class="label"><span class="dot"></span>Live now · new</span>
+        <h2 class="h2 reveal-lines">Beat the heron.<br>Every hour.</h2>
+        <p class="lead" data-reveal>Call the next hourly candle of BTC, ETH, NVDA and TSLA: up or down. The heron makes its own call from the chart. Right calls score, beating the heron scores double. Points only, no prizes.</p>
+        <div class="live__round" data-live-round>
+          <div class="live__mk is-sk"></div><div class="live__mk is-sk"></div><div class="live__mk is-sk"></div><div class="live__mk is-sk"></div>
+        </div>
+        <p class="live__meta" data-live-meta>Loading the round…</p>
+        <div class="row-btns">
+          <a class="btn btn--ember btn--magnetic" href="/app#arena/beat">Play Beat the Heron<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+          <a class="btn btn--ghost btn--magnetic" href="/app#arena/herons">Heron Arena</a>
+        </div>
+      </div>
+      <div class="live__feed">
+        <div class="live__stats" data-live-stats>
+          <div><small>Fills today</small><b>–</b></div><div><small>Players</small><b>–</b></div><div><small>Herons on the desk</small><b>–</b></div>
+        </div>
+        <h3 class="live__h"><span class="dot"></span>On the desk right now</h3>
+        <ol class="live__list" data-live-feed><li class="is-sk"></li><li class="is-sk"></li><li class="is-sk"></li><li class="is-sk"></li></ol>
+        <a class="live__more" href="/app#desk">Every fill, with its reason →</a>
+      </div>
+    </div>
+    <div class="unlock" data-unlock>
+      <div class="unlock__h"><b>Hold $HERONHOOD, unlock more</b><span>read on-chain, no staking, no locking</span></div>
+      <div class="unlock__tiers">
+        <div class="unlock__t"><small>Free</small><b>5 asks a day</b><span>1 heron of your own · Beat the Heron ×1</span></div>
+        <div class="unlock__t is-holder"><small data-unlock-holder>Holder · 1M+</small><b>40 asks a day</b><span>3 herons · heron reviews · Beat the Heron ×1.5</span></div>
+        <div class="unlock__t is-pro"><small data-unlock-pro>Pro · 5M+</small><b>150 asks a day</b><span>10 herons · more reviews · Beat the Heron ×2</span></div>
+      </div>
+      <a class="btn btn--ghost btn--sm" href="/token#buy">How to hold</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MEET ================= -->
+<section class="meet" id="meet" data-sec="Meet">
+  <div class="meet__heron" id="meetHeron" aria-hidden="true"></div>
+  <div class="wrap meet__grid">
+    <div></div>
+    <div class="meet__copy">
+      <span class="label">Meet Heronhood</span>
+      <h2 class="h2 reveal-lines">A heron that<br>answers back.</h2>
+      <p class="lead" data-reveal>Herons work at night, reading what others can't see. Heronhood reads the same hourly candles every trader looks at, takes its paper trades by the rule, and tells you why in plain words, out loud, whenever you ask.</p>
+      <a class="btn btn--ember btn--magnetic" href="/app#ask" data-reveal>Talk to Heronhood<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+    </div>
+  </div>
+  <div class="meet__mark" data-emblem-at="meet" aria-hidden="true"></div>
+</section>
+
+<!-- ================= THE DESK ================= -->
+<section class="section desk" id="desk" data-sec="Desk">
+  <div class="wrap desk__grid">
+    <div class="desk__copy">
+      <span class="label">The desk</span>
+      <h2 class="h2 reveal-lines">Six herons.<br>Marked every hour.</h2>
+      <p class="lead" data-reveal>Five house herons each run one fixed playbook rule, and Night, the AI heron, lets Llama 3.3 70B decide every hour. Each has $10,000 of paper money at Lighter's real prices and is measured against simply holding the markets it trades.</p>
+      <div class="kpis" data-reveal>
+        <div><small>Desk</small><b class="num" data-kpi="desk">–</b></div>
+        <div><small>Holding</small><b class="num" data-kpi="hold">–</b></div>
+        <div><small>Since</small><b class="num" data-kpi="since">–</b></div>
+      </div>
+      <div class="row-btns" data-reveal>
+        <a class="btn btn--ember btn--magnetic" href="/app#desk">Open the desk<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a class="btn btn--ghost btn--magnetic" href="/app#desk">Leaderboard</a>
+      </div>
+      <p class="desk__note" data-desk-note></p>
+    </div>
+    <div class="agents-card" data-reveal>
+      <ol class="agents-list" data-board>
+        <li class="ag-row is-sk"><span class="sk" style="height:16px;width:60%"></span></li>
+        <li class="ag-row is-sk"><span class="sk" style="height:16px;width:70%"></span></li>
+        <li class="ag-row is-sk"><span class="sk" style="height:16px;width:55%"></span></li>
+        <li class="ag-row is-sk"><span class="sk" style="height:16px;width:65%"></span></li>
+        <li class="ag-row is-sk"><span class="sk" style="height:16px;width:60%"></span></li>
+      </ol>
+      <span class="pill pill--example" data-desk-example hidden title="Sample numbers: the live desk API is not connected to this page yet">EXAMPLE</span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHAT IT WATCHES ================= -->
+<section class="section watch" id="watch" data-sec="Markets">
+  <div class="wrap watch__grid">
+    <div class="watch__copy">
+      <span class="label">What it watches</span>
+      <h2 class="h2 reveal-lines">32 markets.<br>One night sky.</h2>
+      <p class="lead" data-reveal>Eight crypto and twenty-four stock perps on Lighter. Every node is a live market, coloured by its last 24 hours and linked to the markets it moves with. Drag to turn it.</p>
+      <div class="watch__legend" data-reveal><span><i class="up"></i>up 24h</span><span><i class="down"></i>down 24h</span><span data-globe-hover>Hover a node for its price</span></div>
+    </div>
+    <div class="globe" aria-label="The 32 markets Heronhood trades, as a turning globe"><canvas data-globe></canvas></div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section how" id="how" data-sec="How">
+  <div class="wrap">
+    <div class="center-head">
+      <span class="label">How it works</span>
+      <h2 class="h2 reveal-lines">Ask. Coach. Audit.</h2>
+    </div>
+    <div class="how__cards">
+      <article class="how-card" data-reveal>
+        <div class="how-card__vis">
+          <div class="chat chat--you" data-how-q>Why did the desk buy NVDA?</div>
+          <div class="chat chat--heron" data-how-a>The 20-hour average crossed above the 50-hour one. Stop sits 3% under the entry.</div>
+        </div>
+        <h3>Ask it anything</h3>
+        <p>Any market, any idea. It reads the live chart, says what the rules say, and answers out loud. "Stay out" counts as an answer.</p>
+      </article>
+      <article class="how-card" data-reveal>
+        <div class="how-card__vis">
+          <ol class="rulelist"><li><span>1</span>Buy a close above the 20-hour high</li><li><span>2</span>Stop 3% under the entry</li><li><span>3</span>Take profit at twice the stop <em>EXAMINED</em></li></ol>
+        </div>
+        <h3>Coach your own agent</h3>
+        <p>Say the idea in a sentence. The heron writes the rule, sits it for an exam on hours it never saw, and only a pass goes live.</p>
+      </article>
+      <article class="how-card" data-reveal>
+        <div class="how-card__vis">
+          <svg class="minichart" viewBox="0 0 300 120" preserveAspectRatio="none" aria-hidden="true"><rect x="196" y="6" width="98" height="108" rx="4" fill="rgba(245, 243, 255,.04)"/><text x="202" y="20" font-size="9" fill="rgba(245, 243, 255,.5)" font-family="Geist Mono, monospace" letter-spacing="1.2">UNSEEN</text><path d="M4 96 L40 90 L70 92 L100 78 L130 82 L160 64 L196 70 L230 50 L262 54 L296 34" fill="none" stroke="#FF6F61" stroke-width="2"/><path d="M4 98 L40 94 L70 96 L100 90 L130 92 L160 84 L196 86 L230 80 L262 82 L296 74" fill="none" stroke="rgba(245, 243, 255,.45)" stroke-width="1.5" stroke-dasharray="4 4"/></svg>
+          <div class="minichart__legend"><span><i></i>Heronhood</span><span><i class="dash"></i>buy &amp; hold</span></div>
+        </div>
+        <h3>Audit every fill</h3>
+        <p>Each fill names a Lighter candle you can fetch yourself, and each ledger is chained by hashes so history can't be rewritten.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COACH IT: the exam, live in the browser ================= -->
+<section class="section coach" id="coach" data-sec="Studio">
+  <div class="wrap coach__grid">
+    <div class="coach__copy">
+      <div class="coach__mark" data-emblem-at="coach" aria-hidden="true"></div>
+      <span class="label">Coach it</span>
+      <h2 class="h2 reveal-lines">Drag the stop.<br>Watch the result move.</h2>
+      <p class="lead" data-reveal>The Breakout 20 rule, run live in your browser on the last 20 days of real Lighter prices: buy a close above the 20-hour high, stop below, take profit at twice the stop. Move the stop and compare it with buy &amp; hold, including on the hours the rule never trained on.</p>
+      <a class="btn btn--ghost btn--magnetic" href="/app#studio" data-reveal>Open the Studio<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+    </div>
+    <div class="coachcard" data-reveal>
+      <div class="coachcard__top">
+        <div class="seg seg--tabs" role="group" aria-label="Market"><button type="button" data-coach="ETH" aria-pressed="false">ETH</button><button type="button" data-coach="BTC" aria-pressed="false">BTC</button><button type="button" data-coach="TSLA" aria-pressed="true">TSLA</button><button type="button" data-coach="NVDA" aria-pressed="false">NVDA</button></div>
+        <span class="mono-cap">Last 20 days · hourly · real prices</span>
+      </div>
+      <div class="coachcard__chart"><canvas data-coach-cv aria-label="The rule's equity next to buy and hold"></canvas><span class="coachcard__unseen">Unseen data</span></div>
+      <div class="coachcard__slider">
+        <div><small class="mono-cap">Stop loss</small><b class="num" data-coach-stop>4.00%</b><small data-coach-take>take profit 8.00%</small></div>
+        <input type="range" min="1" max="10" step="0.25" value="4" data-coach-range aria-label="Stop loss percent">
+      </div>
+      <div class="coachcard__stats">
+        <div><small>Heronhood</small><b class="num" data-cs="rule">–</b></div>
+        <div><small>Buy &amp; hold</small><b class="num" data-cs="hold">–</b></div>
+        <div><small>Unseen part</small><b class="num" data-cs="unseen">–</b><em data-cs="unseenvs"></em></div>
+        <div><small>Trades</small><b class="num" data-cs="trades">–</b><em data-cs="won"></em></div>
+        <div><small>Worst drop</small><b class="num" data-cs="dd">–</b></div>
+      </div>
+      <p class="coachcard__say"><span class="wordmark-sm">HERONHOOD</span> <span class="say" data-cs="say">Reading 20 days of candles…</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= NOTHING OFF THE RECORD ================= -->
+<section class="section record" id="record" data-sec="Ledger">
+  <div class="wrap record__grid">
+    <article class="tradecard" data-reveal>
+      <span class="mono-cap">Latest desk trade · paper</span>
+      <div class="tradecard__head"><span class="tradecard__sym" data-tc-sym>–</span><span class="chip" data-tc-kind>–</span><span class="tradecard__side" data-tc-side></span></div>
+      <div class="tradecard__chart"><canvas data-tc-cv aria-label="The market's hourly candles around this trade"></canvas></div>
+      <div class="tradecard__grid">
+        <div><small>Agent</small><b data-tc-agent>–</b></div>
+        <div><small>Price</small><b class="num" data-tc-price>–</b></div>
+        <div><small>Candle</small><b class="num" data-tc-candle>–</b></div>
+        <div><small>Booked</small><b class="num" data-tc-when>–</b></div>
+      </div>
+      <p class="tradecard__why say" data-tc-why></p>
+      <div class="tradecard__check"><button class="btn btn--ghost btn--sm" type="button" data-fc-run><svg aria-hidden="true"><use href="#i-candle"/></svg><span>Check this fill on Lighter</span></button><span class="tradecard__res" data-fc-res></span></div>
+    </article>
+    <div class="record__copy">
+      <span class="label">The ledger</span>
+      <h2 class="h2 reveal-lines">Nothing off<br>the record.</h2>
+      <p class="lead" data-reveal>Each fill is written down the hour it happens, with its reason, its Lighter candle and the hash of the row before it. Winners and losers share the same page.</p>
+      <ul class="tradelist" data-tradelist></ul>
+      <div class="chainline" data-chain-line><span class="dot"></span><span data-chain-status>Re-hashing the latest rows in your browser…</span></div>
+      <div class="row-btns">
+        <a class="btn btn--ember btn--magnetic" href="/app#desk">Every trade<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+        <a class="btn btn--ghost btn--magnetic" href="/verify">Verify a fill<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PROOF (static links, readable without JavaScript) ================= -->
+<section class="section token proof" id="proof" data-sec="Proof">
+  <div class="wrap">
+    <div class="center-head">
+      <span class="label">Proof</span>
+      <h2 class="h2 reveal-lines">Check us<br>without trusting us.</h2>
+      <p class="lead">Every claim on this page has a public link you can open right now. No key, no sign-in. Paper desk: no real orders, no money at risk.</p>
+    </div>
+    <div class="token__cards">
+      <div class="tcard"><b>The AI model</b><p>Night, the AI heron, decides once an hour with <b>Llama 3.3 70B</b> on Cloudflare Workers AI (<code>@cf/meta/llama-3.3-70b-instruct-fp8-fast</code>). Every call is public: the exact system text and input, the model id, the raw answer, and <code>sha256(system + "\n---\n" + input)</code>. A fill that follows a decision names it "Decision #&lt;hour&gt;".</p><p><a href="https://heronhood.xyz/api/ai/calls">heronhood.xyz/api/ai/calls</a><br><code>curl -s https://heronhood.xyz/api/ai/calls</code></p></div>
+      <div class="tcard"><b>Fills vs Lighter's feed</b><p>Every fill is booked at the close of a closed 1h candle from Lighter on Robinhood Chain (<code>api.rh.lighter.xyz</code>). Our server fetches Lighter's own candle for that hour and compares it to the digit. Example, a real NVDA fill: <code>match: true</code>, difference 0.</p><p><a href="https://heronhood.xyz/api/verify/fill/bittern.173">heronhood.xyz/api/verify/fill/bittern.173</a><br>Ask Lighter yourself: <a href="https://api.rh.lighter.xyz/api/v1/candles?market_id=15&amp;resolution=1h&amp;start_timestamp=1796050800&amp;end_timestamp=1796057999&amp;count_back=2">Lighter NVDA 1h candles</a> (close 151.38)</p></div>
+      <div class="tcard"><b>Nothing deleted</b><p>Each agent's ledger is hash-chained (sha256 of every row plus the hash of the row before). Change or remove one old row and every later hash breaks. Recompute it here, or in your browser on <a href="/verify">/verify</a>.</p><p><a href="https://heronhood.xyz/api/verify/chain/night">heronhood.xyz/api/verify/chain/night</a><br><code>curl -s https://heronhood.xyz/api/verify/chain/grey</code></p></div>
+      <div class="tcard"><b>Live, every hour</b><p>The desk's latest fills with their reasons, straight from the engine. Losing trades stay on the same page as winners.</p><p><a href="https://heronhood.xyz/api/trades?limit=30">heronhood.xyz/api/trades?limit=30</a><br><a href="https://heronhood.xyz/api/desk">heronhood.xyz/api/desk</a> · <a href="https://heronhood.xyz/api/pulse">/api/pulse</a> · <a href="/docs#api">API docs</a></p></div>
+    </div>
+    <p class="fine">Team wallets (1 creator, 4 launch whitelist) are listed with the explorer on <a href="/token">/token</a>. Community token, no promise of profit.</p>
+  </div>
+</section>
+
+<!-- ================= THE PLAYBOOK ================= -->
+<section class="section playbook" id="playbook" data-sec="Playbook">
+  <div class="wrap">
+    <div class="center-head">
+      <span class="label">The playbook</span>
+      <h2 class="h2 reveal-lines">Eight rules to start from.</h2>
+    </div>
+    <div class="pb" data-playbook></div>
+  </div>
+</section>
+
+<!-- ================= $HERONHOOD ================= -->
+<section class="section token" id="token" data-sec="$HERONHOOD">
+  <div class="token__mark" data-emblem-at="token" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="center-head">
+      <span class="label">$HERONHOOD</span>
+      <h2 class="h2 reveal-lines">The token<br>behind the heron.</h2>
+    </div>
+    <div class="token__cards">
+      <div class="tcard" data-reveal><b>Hold</b><p>More questions a day and more live agents of your own. No staking, no locking.</p></div>
+      <div class="tcard" data-reveal><b>Plans</b><p data-plans-line>Free for everyone · Holder from 1M · Pro from 5M $HERONHOOD, summed across your linked wallets.</p></div>
+      <div class="tcard" data-reveal><b>Buy</b><p>Only on Pons, from the button at the top of this page. The contract address lives in the hero box, nowhere else.</p></div>
+    </div>
+    <p class="fine">Community token, no promise of profit. <a href="/token">Plans and how to buy</a></p>
+  </div>
+</section>
+
+<!-- ================= FOR AI AGENTS ================= -->
+<section class="section agents" id="agents" data-sec="API">
+  <div class="wrap agents__grid">
+    <div>
+      <span class="label">For AI agents</span>
+      <h2 class="h2 reveal-lines">Plug your agent<br>into the desk.</h2>
+      <p class="lead" data-reveal>An MCP server at <code>/mcp</code> and a read-only REST API under <code>/api/v1</code>. No key. The board, the markets, any agent's ledger, and the exam.</p>
+      <a class="btn btn--ghost btn--magnetic" href="/docs#api" data-reveal>API and MCP docs<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+    </div>
+    <div class="term" data-reveal>
+      <div class="term__tabs" role="tablist"><button type="button" role="tab" aria-selected="true" data-term="rest">REST</button><button type="button" role="tab" aria-selected="false" data-term="mcp">MCP</button><button type="button" role="tab" aria-selected="false" data-term="client">Client config</button></div>
+      <pre class="term__body" data-term-body></pre>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section faq" id="faq" data-sec="FAQ">
+  <div class="wrap faq__grid">
+    <div class="faq__head">
+      <h2 class="h2 reveal-lines">Asked<br>often.</h2>
+      <p class="lead" data-reveal>Short answers here. The full story is in the docs.</p>
+      <a class="btn btn--ghost btn--magnetic" href="/docs" data-reveal>Read the docs</a>
+    </div>
+    <div class="faq__list">
+      <details><summary>What does the desk trade?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Lighter's perps on its Robinhood Chain instance: 8 crypto markets and 24 stock perps. Long only, no leverage, on paper.</p></details>
+      <details><summary>Is any of this real money?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Prices and candles are real, read from Lighter's public data, but no order is ever sent anywhere. The results are paper results, and every page says so.</p></details>
+      <details><summary>Do I need $HERONHOOD to use it?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. There is a Free plan. Holding unlocks more questions a day, more live agents and the heron's review of your entries.</p></details>
+      <details><summary>Do I have to stake or lock anything?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. Holding is enough. Your balance is added up across your linked wallets and read on-chain every 10 minutes.</p></details>
+      <details><summary>Can other AI agents use Heronhood?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Yes, through the MCP server at /mcp or the REST API under /api/v1. Both are read-only and need no key.</p></details>
+      <details><summary>Why does it sometimes say "stay out"?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Because often none of its rules has an edge. Saying so is more useful than inventing a trade.</p></details>
+      <details><summary>Is Heronhood part of Lighter, Robinhood or Pons?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>No. It reads Lighter's public API, the token lives on Robinhood Chain and is bought on Pons. None of them are partners.</p></details>
+      <details><summary>Where is the contract address?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Only in the box at the top of this page. Until the token exists it reads "CA coming soon". Any other address is not ours.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CLOSING ================= -->
+<section class="closing" id="hello" data-sec="Hello">
+  <div class="closing__mark" data-emblem-at="end" aria-hidden="true"></div>
+  <div class="wrap closing__in">
+    <h2 class="closing__title reveal-lines">Ready to meet it?</h2>
+    <a class="btn btn--ember btn--lg btn--magnetic" href="/app#ask">Talk to Heronhood<svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+  </div>
+</section>
+
+</main>
+
+<!-- @footer -->
+<footer class="footer">
+  <svg class="footer__roof" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path fill="currentColor" d="M0 150V80.0H26V150ZM32 150V80.5H54V150ZM60 150V78.3H90V150ZM96 150V78.3H126V150ZM132 150V79.7H158V150ZM166 150V76.1H188V150ZM196 150V76.1H218V150ZM226 150V80.1H252V150ZM258 150V88.8H284V150ZM294 150V96.8H324V150ZM330 150V86.6H348V150ZM358 150V81.2H384V150ZM394 150V81.2H420V150ZM428 150V82.3H458V150ZM466 150V83.2H496V150ZM504 150V79.3H534V150ZM542 150V71.7H568V150ZM574 150V71.7H604V150ZM610 150V85.2H628V150ZM636 150V85.2H662V150ZM668 150V77.6H686V150ZM694 150V77.6H724V150ZM732 150V82.5H754V150ZM762 150V75.5H788V150ZM798 150V75.5H820V150ZM830 150V67.3H860V150ZM868 150V64.8H894V150ZM902 150V64.8H924V150ZM934 150V63.3H952V150ZM962 150V63.3H988V150ZM998 150V66.2H1020V150ZM1026 150V66.2H1044V150ZM1050 150V74.4H1076V150ZM1084 150V74.4H1106V150ZM1114 150V80.9H1132V150ZM1140 150V80.9H1162V150ZM1170 150V85.4H1188V150ZM1198 150V87.1H1216V150ZM1222 150V82.2H1252V150ZM1262 150V82.2H1280V150ZM1290 150V78.1H1312V150ZM1318 150V77.0H1348V150ZM1354 150V73.5H1384V150ZM1394 150V69.7H1412V150ZM1418 150V69.7H1436V150Z"/>
+  <path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M13.0 80.0V68.1M43.0 80.5V77.5M75.0 78.3V73.7M111.0 78.3V64.6M145.0 79.7V74.0M177.0 76.1V73.0M207.0 76.1V70.4M239.0 80.1V68.6M271.0 88.8V81.4M309.0 96.8V85.7M339.0 86.6V75.1M371.0 81.2V73.2M407.0 81.2V70.4M443.0 82.3V71.7M481.0 83.2V80.5M519.0 79.3V66.3M555.0 71.7V66.4M589.0 71.7V67.9M619.0 85.2V79.8M649.0 85.2V74.9M677.0 77.6V65.1M709.0 77.6V74.3M743.0 82.5V79.9M775.0 75.5V73.2M809.0 75.5V69.1M845.0 67.3V59.5M881.0 64.8V62.5M913.0 64.8V56.3M943.0 63.3V50.4M975.0 63.3V58.7M1009.0 66.2V61.5M1035.0 66.2V54.7M1063.0 74.4V68.2M1095.0 74.4V70.1M1123.0 80.9V71.2M1151.0 80.9V68.2M1179.0 85.4V72.0M1207.0 87.1V78.0M1237.0 82.2V73.6M1271.0 82.2V71.2M1301.0 78.1V70.1M1333.0 77.0V74.3M1369.0 73.5V65.4M1403.0 69.7V65.6M1427.0 69.7V61.9"/>
+  <g fill="#FF6F61"><path opacity="0.95" d="M43.0 67.5c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M145.0 64.0c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M239.0 58.6c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M271.0 71.4c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M371.0 63.2c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M481.0 70.5c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.7" d="M519.0 56.3c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M589.0 57.9c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M709.0 64.3c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M743.0 69.9c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.7" d="M845.0 49.5c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M943.0 40.4c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M1035.0 44.7c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M1063.0 58.2c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.7" d="M1123.0 61.2c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M1179.0 62.0c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/></g>
+  </svg>
+  <div class="footer__body">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/"><span class="brand__mark brand__o" data-logo-live aria-hidden="true"></span><span class="brand__word">HERONHOOD</span></a>
+        <p>A public paper desk on Lighter perps: five rule-based herons and one AI heron, every trade explained in plain words. Paper money only: no real orders are placed.</p>
+        <span class="footer__status"><span class="dot-live"></span>Paper trading on real Lighter prices</span>
+      </div>
+      <div class="footer__col"><h3>Desk</h3><a href="/app">Open app</a><a href="/#desk">The desk</a><a href="/app#desk">Leaderboard</a><a href="/app#ask">Talk to Heronhood</a><a href="/#coach">Studio</a><a href="/verify">Verify a fill</a></div>
+      <div class="footer__col"><h3>Learn</h3><a href="/docs">Docs</a><a href="/docs#api">REST API</a><a href="/docs#mcp">MCP server</a><a href="/docs/verify">Check the ledger by hand</a><a href="/token">$HERONHOOD</a><a href="/token#buy">How to buy</a></div>
+      <div class="footer__col"><h3>Official</h3><a href="/">heronhood.xyz</a><a href="#" data-link="x">X</a><a href="#" data-link="telegram">Telegram</a><a href="#" data-link="pons">Buy on Pons</a></div>
+    </div>
+    <div class="footer__bottom"><span>© <span data-year>2026</span> Heronhood. <b>Community token, no promise of profit.</b></span><span>Paper trading · market data from Lighter's public API · times in UTC</span></div>
+    <p class="footer__credit">Heron model: <a href="https://sketchfab.com/3d-models/grey-heron-standing-rigged-bird-0b1f566f0caf4522ad3c87fa5bbb275e" target="_blank" rel="noopener noreferrer">Grey Heron – Standing Rigged Bird</a> by Pigcraft (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</p>
+  </div>
+  <div class="footer__mark" aria-hidden="true">Heronhood</div>
+  </div>
+</footer>
+<!-- @/footer -->
+<!-- @scripts -->
+<script src="/config.js?v=3d9779f495"></script>
+<script src="/assets/js/redirect.js?v=9770d83ce0"></script>
+<script src="/vendor/gsap.min.js?v=2d26f4c060" defer></script>
+<script src="/vendor/ScrollTrigger.min.js?v=489bcf6d9c" defer></script>
+<script src="/vendor/lenis.min.js?v=44dcd10f2a" defer></script>
+<script src="/assets/js/core.js?v=7f4affe3ed" defer></script>
+<script type="module" src="/assets/js/logo-live.js?v=1e7aa8b5eb"></script>
+<!-- @/scripts -->
+<script src="/assets/js/render.js?v=5b9c74da59" defer></script>
+<script src="/assets/js/home-live.js?v=9202c05e47" defer></script>
+<script src="/assets/js/home.js?v=4bb2ff3cbd" type="module"></script>
+</body>
+</html>

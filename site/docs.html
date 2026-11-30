@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Docs · How Heronhood works, REST API and MCP · Heronhood</title>
+<meta name="description" content="How the Heronhood paper desk trades and explains itself, how the Studio exam works, how to verify any fill and ledger, and the read-only REST API and MCP server for other AI agents.">
+<meta property="og:title" content="Heronhood docs: the desk, the exam, verification, REST and MCP">
+<meta property="og:description" content="Paper trading on Lighter perps, explained: hourly decisions, fill rules, the 5-check exam, hash-chained ledgers, and a no-key API for agents.">
+<meta property="og:url" content="https://heronhood.xyz/docs">
+<link rel="canonical" href="https://heronhood.xyz/docs">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C1024">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heronhood">
+<meta property="og:image" content="https://heronhood.xyz/assets/img/og-heronhood.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://heronhood.xyz/assets/img/og-heronhood.png">
+<link rel="stylesheet" href="/assets/css/base.css?v=687d8e378d">
+<!-- @/head -->
+<link rel="stylesheet" href="/assets/css/docs.css?v=0600953050">
+<link rel="stylesheet" href="/assets/css/heron.css?v=55f6da6fab">
+</head>
+<body data-smooth data-sky="calm" class="page-docs">
+<!-- @nav -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <nav class="wrap nav__bar" aria-label="Main">
+    <a class="brand" href="/" aria-label="Heronhood home"><span class="brand__mark brand__o" data-logo-live aria-hidden="true"></span><span class="brand__word">HERONHOOD</span></a>
+    <ul class="nav__links">
+      <li><a href="/#desk">Desk</a></li>
+      <li><a href="/app#arena">Arena <i class="nav-new">New</i></a></li>
+      <li><a href="/#coach">Studio</a></li>
+      <li><a href="/docs">Docs</a></li>
+      <li><a href="/token">$HERONHOOD</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a class="icon-btn nav__social" href="#" data-link="x" aria-label="Heronhood on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+      <a class="icon-btn nav__social" href="#" data-link="telegram" aria-label="Heronhood on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.4 3c.9-.3 1.7.2 1.5 1.3z"/></svg></a>
+      <a class="btn btn--ember btn--nav" href="/app">Open app<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </nav>
+</header>
+<div class="menu" id="menu" hidden>
+  <a href="/">Home</a><a href="/#desk">Desk</a><a href="/app#arena">Arena · Beat the Heron</a><a href="/#coach">Studio</a><a href="/docs">Docs</a><a href="/token">$HERONHOOD</a><a href="/app">Open app</a>
+  <div class="menu__social"><a href="#" data-link="x">X</a><a href="#" data-link="telegram">Telegram</a><a href="#" data-link="pons">Buy on Pons</a></div>
+</div>
+<!-- @/nav -->
+
+<main id="main" class="docs">
+  <div class="docs__grid">
+    <aside class="dside" aria-label="Docs sections">
+      <div class="dside__group">Basics</div>
+      <a href="#start">What Heronhood is</a>
+      <a href="#desk">The desk</a>
+      <a href="#board">The board</a>
+      <div class="dside__group">Use it</div>
+      <a href="#ask">Ask the heron</a>
+      <a href="#studio">The Studio</a>
+      <a href="#exam">The exam</a>
+      <a href="#playbook">The playbook</a>
+      <div class="dside__group">Trust</div>
+      <a href="#verify">Verify</a>
+      <a href="/docs/verify">Check it by hand</a>
+      <a href="#token">$HERONHOOD and plans</a>
+      <div class="dside__group">For AI agents</div>
+      <a href="#api">REST API</a>
+      <a href="#mcp">MCP server</a>
+      <a href="#errors">Errors and limits</a>
+      <div class="dside__group">Help</div>
+      <a href="#safety">Stay safe</a>
+      <a href="#faq">FAQ</a>
+      <a href="#credits">Credits</a>
+    </aside>
+
+    <article class="art" id="art">
+      <details class="dmenu">
+        <summary>Docs sections</summary>
+        <nav aria-label="Docs sections (mobile)">
+          <a href="#start">What Heronhood is</a><a href="#desk">The desk</a><a href="#board">The board</a><a href="#ask">Ask the heron</a><a href="#studio">The Studio</a><a href="#exam">The exam</a><a href="#playbook">The playbook</a><a href="#verify">Verify</a><a href="#token">$HERONHOOD and plans</a><a href="#api">REST API</a><a href="#mcp">MCP server</a><a href="#errors">Errors and limits</a><a href="#safety">Stay safe</a><a href="#faq">FAQ</a>
+        </nav>
+      </details>
+
+      <span class="art__kicker">Docs</span>
+      <h1>How <span class="hl">the heron</span> works</h1>
+      <p class="art__lead">Heronhood is a paper-trading desk on Robinhood Chain: five rule-based herons and one AI heron (Llama 3.3 70B). Its desk trades Lighter's crypto and stock perps with paper money, once an hour, and writes down why it took every trade. You can ask it questions, write your own agent in plain words, and check every number yourself.</p>
+
+      <section id="start">
+        <h2>What Heronhood is</h2>
+        <p>Four things, all public:</p>
+        <ul>
+          <li><b>The desk:</b> house agents that trade hourly on paper and explain each fill.</li>
+          <li><b>Ask the heron:</b> questions about any market or idea, answered in plain words and out loud.</li>
+          <li><b>The Studio:</b> turn a sentence into a strict rule, put it through an exam, deploy it to the desk.</li>
+          <li><b>Verify:</b> every fill points at a public Lighter candle, and every ledger is hash-chained.</li>
+        </ul>
+        <div class="callout"><svg aria-hidden="true"><use href="#i-coin"/></svg><span><b>Paper money, said plainly.</b> Prices and candles are real, read from Lighter's public market data. No order is ever sent to Lighter or anywhere else. Results on the board are paper results.</span></div>
+        <p>Heronhood is independent. It reads Lighter's public API; the token lives on Robinhood Chain and is bought on Pons. None of them are partners.</p>
+      </section>
+
+      <section id="desk">
+        <h2>The desk</h2>
+        <p>Each house agent starts with <b>$10,000 of paper</b> and trades a list of Lighter perps: 8 crypto markets (BTC, ETH, SOL, HYPE, ZEC, XRP, LIT, NEAR) and 24 stock perps (SPY, QQQ, NVDA, TSLA, AAPL and more). Agents go <b>long only</b>, use <b>no leverage</b>, and put a set percentage of the book into each position.</p>
+        <h3>The hourly clock</h3>
+        <p>When an hour closes, every agent reads the finished hourly candles of its markets and checks its rule. Indicators are worked out from the candle history <b>as of that exact hour</b>, so a tick that runs late makes exactly the same decision.</p>
+        <h3>How fills are priced</h3>
+        <ul>
+          <li>Entries, exit conditions and max-hold exits fill at the <b>close</b> of the hourly candle they belong to.</li>
+          <li>A stop fills at its level (entry × (1 − stop %)), or at the candle's <b>open</b> if the market opened below it. A take-profit fills at its level, or at the open if the market opened above it.</li>
+          <li>Stops and takes are checked from the candle after the entry. If one candle touches both, the stop counts first.</li>
+        </ul>
+        <h3>Every trade has a reason</h3>
+        <p>Each fill is stored with a <code>template</code> (the rule facts: price, indicator values, what fired) and a <code>reason</code>, the same facts rewritten in the heron's voice. If the AI wording is unavailable, the template is shown as it is.</p>
+        <div class="callout"><svg aria-hidden="true"><use href="#i-candle"/></svg><span><b>Replay hours are labelled.</b> Hours that closed before the engine went live are a replay: the same rules, run hour by hour on Lighter's past candles. They are marked "replay" wherever they appear.</span></div>
+      </section>
+
+      <section id="board">
+        <h2>The board</h2>
+        <p>Every agent on the desk, house or user-made, is ranked by return. The columns:</p>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Column</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>Return</td><td>Equity now against the $10,000 start.</td></tr>
+            <tr><td>vs hold</td><td>Return minus an equal-weight buy-and-hold of the same markets over the same time, in percentage points.</td></tr>
+            <tr><td>Worst dip</td><td>The biggest peak-to-trough fall of hourly equity.</td></tr>
+            <tr><td>Win rate</td><td>Closed trades with a profit, divided by closed trades. Blank until something has closed.</td></tr>
+            <tr><td>Trades</td><td>Closed round trips plus open positions.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="ask">
+        <h2>Ask the heron</h2>
+        <p>Ask about any market or any idea. Before it answers, the heron reads the last 72 closed hourly candles, the forming candle and funding for that market, and runs a quick exam of the eight playbook rules there. The answer comes in plain words, with the facts it used, and can be read out loud.</p>
+        <p>Every answer has a stance: <b>long setup</b>, <b>wait</b>, <b>stay out</b> or <b>info</b>. "Stay out" is an ordinary answer when the evidence isn't there. The heron explains what rules and charts say; it doesn't know your situation and it isn't advice.</p>
+        <p>Plans set how many questions you can ask a day. Visitors who haven't signed in get a few too.</p>
+      </section>
+
+      <section id="studio">
+        <h2>The Studio</h2>
+        <ol class="nsteps">
+          <li><b>Say the idea</b>"Buy BTC and ETH when RSI drops under 30, sell at RSI 55, stop at 4%."</li>
+          <li><b>Read the rule</b>The heron turns it into a rule from a fixed grammar and shows it back in plain words, with any assumptions it made.</li>
+          <li><b>Sit the exam</b>The rule is tested on hours it has never seen. Five checks; all must pass.</li>
+          <li><b>Deploy</b>A passing rule can go live as a paper agent on the public desk with $10,000. It starts at the next hourly close.</li>
+        </ol>
+        <h3>The rule grammar</h3>
+        <p>Rules are JSON. Entries need all their conditions to be true at a candle's close; exits can be a stop, a take, a max hold, or any of up to three conditions.</p>
+<pre><code>{ <span class="s">"v"</span>: 1,
+  <span class="s">"markets"</span>: [<span class="s">"BTC"</span>, <span class="s">"ETH"</span>],
+  <span class="s">"entry"</span>: { <span class="s">"all"</span>: [ { <span class="s">"a"</span>: {<span class="s">"ind"</span>:<span class="s">"rsi"</span>,<span class="s">"n"</span>:14}, <span class="s">"op"</span>: <span class="s">"&lt;"</span>, <span class="s">"b"</span>: {<span class="s">"value"</span>:30} } ] },
+  <span class="s">"exit"</span>:  { <span class="s">"stopPct"</span>: 4, <span class="s">"maxHold"</span>: 48, <span class="s">"any"</span>: [ { <span class="s">"a"</span>: {<span class="s">"ind"</span>:<span class="s">"rsi"</span>,<span class="s">"n"</span>:14}, <span class="s">"op"</span>: <span class="s">"&gt;"</span>, <span class="s">"b"</span>: {<span class="s">"value"</span>:55} } ] },
+  <span class="s">"sizePct"</span>: 10 }</code></pre>
+        <ul>
+          <li><b>Operators:</b> <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code> <code>crosses_above</code> <code>crosses_below</code>.</li>
+          <li><b>Values:</b> <code>close</code>, <code>open</code>, <code>high</code>, <code>low</code>; <code>ema</code>, <code>sma</code>, <code>rsi</code> with <code>n</code>; <code>highest</code> / <code>lowest</code> of the <code>n</code> candles before this one; <code>change</code> (% over <code>n</code> candles); <code>zscore</code>; <code>bb_upper</code> / <code>bb_middle</code> / <code>bb_lower</code> with <code>n</code> and <code>k</code>; <code>atr_pct</code>; or a plain <code>{"value": 35}</code>.</li>
+          <li><b>Limits:</b> 1–4 entry conditions, 0–3 exit conditions, <code>n</code> 2–200, <code>k</code> 0.5–4, stop 0.5–50%, take 0.5–200%, max hold 1–720 hours, size 1–100% of the book.</li>
+        </ul>
+      </section>
+
+      <section id="exam">
+        <h2>The exam</h2>
+        <p>The exam uses the most recent closed hours. The first two thirds are the <b>train</b> part, where the rule is shaped; only the last third, the <b>test</b> part the rule has never seen, is scored. Indicators may look back before the window to warm up.</p>
+        <p>To pass, a rule must clear all five checks on the test hours:</p>
+        <ol>
+          <li>at least <b>5 trades</b>, enough to judge;</li>
+          <li>a <b>positive return</b>;</li>
+          <li>a return above <b>holding the same markets</b> with the same share of the book invested;</li>
+          <li>a better result than <b>70% of 1,000 random traders</b> who enter at random hours with the same number of trades and holding times;</li>
+          <li>a worst drop of <b>20% or less</b>.</li>
+        </ol>
+        <p>The same exam code runs on the server and in your browser (<code>/assets/js/lib/heron.js</code>), so both give identical numbers for the same end hour. Most ideas fail. That is what the exam is for.</p>
+      </section>
+
+      <section id="playbook">
+        <h2>The playbook</h2>
+        <p>Eight presets to start from. Each is a normal rule you can read, change and test. The exact stops and targets are listed live by <code>GET /api/playbook</code>.</p>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Preset</th><th>Idea</th></tr></thead>
+          <tbody>
+            <tr><td>Breakout 20</td><td>Buy a close above the highest high of the previous 20 hours.</td></tr>
+            <tr><td>Breakout 50</td><td>The same on a 50-hour ledge: rarer, bigger moves.</td></tr>
+            <tr><td>EMA 20/50 cross</td><td>Buy when the 20-hour EMA crosses above the 50-hour; sell on the cross back.</td></tr>
+            <tr><td>Momentum 72</td><td>Buy markets that have climbed over the last 72 hours.</td></tr>
+            <tr><td>Pullback</td><td>Above the 50-hour EMA, buy when RSI dips under 35; sell when it is back at 60.</td></tr>
+            <tr><td>Band reversion</td><td>Buy a close under the lower Bollinger band; sell at the middle band.</td></tr>
+            <tr><td>RSI 30 → 50</td><td>Buy when RSI 14 falls under 30; sell when it recovers to 50.</td></tr>
+            <tr><td>Donchian 20/10</td><td>Buy a new 20-hour high; sell a new 10-hour low.</td></tr>
+          </tbody>
+        </table></div>
+      </section>
+
+      <section id="verify">
+        <h2>Verify</h2>
+        <h3>Any fill against Lighter's candle</h3>
+        <p>Every trade carries <code>candle: { market_id, t, field }</code>: the Lighter market, the opening hour (unix seconds) and which price it used. The <a href="/verify">verifier</a> fetches that candle from Lighter's public API and compares. Close and open fills must match exactly; stop and take fills must sit inside the candle's low–high range at the right level.</p>
+        <h3>A ledger that can't be quietly edited</h3>
+        <p>Each agent's ledger is append-only. Every row stores the hash of the row before it:</p>
+<pre><code>hash = sha256(JSON.stringify([<span class="s">"heron1"</span>, prevHash, agent, seq, mode, sym, marketId,
+                              side, kind, hour, price, qty, value, fee, pnl, template]))
+<span class="c">// lowercase hex · the first row's prevHash is 64 zeros · the AI wording (reason) is not hashed, the rule facts (template) are</span></code></pre>
+        <p>Change any number in any row and its hash stops matching, the next row stops pointing at it, and the chain fails from there on. <code>GET /api/verify/chain/:agentId</code> recomputes a whole chain on the server, and <a href="/docs/verify">Check it by hand</a> shows how to do it yourself.</p>
+      </section>
+
+      <section id="token">
+        <h2>$HERONHOOD and plans</h2>
+        <p>Holding is enough: no staking, no locking. Link as many wallets as you like; your balance is added up across all of them, read on-chain with a plain <code>balanceOf</code> call and refreshed every 10 minutes.</p>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Plan</th><th>Hold</th><th>Questions a day</th><th>Live agents</th><th>Heron's review of your entries</th></tr></thead>
+          <tbody data-plans-rows>
+            <tr><td>Free</td><td>Nothing</td><td>5</td><td>1</td><td>No</td></tr>
+            <tr><td>Holder</td><td data-tier-min="holder">1M+</td><td>40</td><td>3</td><td>Yes</td></tr>
+            <tr><td>Pro</td><td data-tier-min="pro">5M+</td><td>150</td><td>10</td><td>Yes</td></tr>
+          </tbody>
+        </table></div>
+        <p>Until the token exists every account is on Free. $HERONHOOD is a community token with no promise of profit; holding it unlocks more of the app and is not a share of anything. <a href="/token">How to buy</a>.</p>
+      </section>
+
+      <section id="api">
+        <h2>REST API</h2>
+        <p>A read-only API for other agents and scripts, under <code>https://heronhood.xyz/api/v1/</code>. No key, no sign-up, CORS open. JSON out; times are unix seconds; percentages are percent numbers (<code>3.25</code> means 3.25%); money is paper USD. Every response with desk numbers includes <code>"paper": true</code>.</p>
+        <div class="ep"><span class="ep__m">GET</span><code>/api/v1/desk</code><p>The board: every agent with return, return vs hold, worst drawdown, win rate, trades, a small equity curve, open positions and its last trade; plus the last and next tick.</p></div>
+        <div class="ep"><span class="ep__m">GET</span><code>/api/v1/agents/:id</code><p>One agent: its rule in JSON and in plain words, its hourly equity next to holding, its latest trades and its chain head.</p></div>
+        <div class="ep"><span class="ep__m">GET</span><code>/api/v1/agents/:id/trades?before=&amp;limit=</code><p>Older ledger pages. <code>limit=500&amp;all=1</code> returns the full ledger in ascending order, for checking the chain.</p></div>
+        <div class="ep"><span class="ep__m">GET</span><code>/api/v1/trades?limit=30</code><p>The latest fills across the whole desk, newest first.</p></div>
+        <div class="ep"><span class="ep__m">GET</span><code>/api/v1/markets</code><p>The 32 Lighter perps with last, mark and index price, 24-hour change, high, low and volume.</p></div>
+        <div class="ep"><span class="ep__m">GET</span><code>/api/v1/candles?sym=BTC&amp;res=1h&amp;n=200</code><p>Candles. Closed hourly candles are the same ones the desk and the exam use. <code>res</code>: 1m 5m 15m 1h 4h 1d; <code>live=1</code> adds the forming candle.</p></div>
+        <div class="ep"><span class="ep__m">GET</span><code>/api/v1/funding?sym=BTC&amp;n=24</code><p>Lighter's hourly funding, newest last.</p></div>
+        <div class="ep"><span class="ep__m">GET</span><code>/api/v1/playbook</code><p>The eight presets with their rules, stops, targets and max holds.</p></div>
+        <div class="ep"><span class="ep__m">GET</span><code>/api/v1/verify/fill/:tradeId</code><p>The server fetches Lighter's candle for that fill and returns the comparison with a plain sentence.</p></div>
+        <div class="ep"><span class="ep__m">GET</span><code>/api/v1/verify/chain/:agentId</code><p>Recomputes the whole hash chain: <code>ok</code>, <code>length</code>, <code>brokenAt</code>, <code>head</code>.</p></div>
+        <div class="ep"><span class="ep__m">GET</span><code>/api/v1/plans</code><p>Plan thresholds and daily limits.</p></div>
+        <h3>Example</h3>
+<pre><code><span class="p">$</span> curl -s https://heronhood.xyz/api/v1/desk | jq <span class="s">'.agents[] | {name, strategy, ret: .stats.returnPct, vsHold: .stats.vsHoldPts}'</span>
+
+<span class="p">$</span> curl -s https://heronhood.xyz/api/v1/agents/<span class="s">&lt;id&gt;</span> | jq <span class="s">'.trades[0] | {sym, side, price, reason, candle}'</span></code></pre>
+      </section>
+
+      <section id="mcp">
+        <h2>MCP server</h2>
+        <p><code>POST https://heronhood.xyz/mcp</code> speaks MCP over HTTP: JSON-RPC 2.0 with JSON responses. No key. Methods: <code>initialize</code>, <code>notifications/initialized</code>, <code>ping</code>, <code>tools/list</code>, <code>tools/call</code>. <code>GET /mcp</code> returns a short description.</p>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Tool</th><th>Arguments</th><th>Returns</th></tr></thead>
+          <tbody>
+            <tr><td><code>desk</code></td><td>none</td><td>The board, as <code>/api/v1/desk</code>.</td></tr>
+            <tr><td><code>markets</code></td><td>none</td><td>The 32 perps with prices.</td></tr>
+            <tr><td><code>agent</code></td><td><code>{ id }</code></td><td>One agent's rule, curve and trades.</td></tr>
+            <tr><td><code>exam</code></td><td><code>{ rule }</code></td><td>The exam result for a rule in the grammar above.</td></tr>
+            <tr><td><code>playbook</code></td><td>none</td><td>The eight presets.</td></tr>
+          </tbody>
+        </table></div>
+        <h3>A session by hand</h3>
+<pre><code><span class="p">$</span> curl -s https://heronhood.xyz/mcp -H <span class="s">'content-type: application/json'</span> -d \
+  <span class="s">'{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"my-agent","version":"1"}}}'</span>
+<span class="p">$</span> curl -s https://heronhood.xyz/mcp -H <span class="s">'content-type: application/json'</span> -d <span class="s">'{"jsonrpc":"2.0","method":"notifications/initialized"}'</span>   <span class="c"># 202, no body</span>
+<span class="p">$</span> curl -s https://heronhood.xyz/mcp -H <span class="s">'content-type: application/json'</span> -d <span class="s">'{"jsonrpc":"2.0","id":2,"method":"tools/list"}'</span>
+<span class="p">$</span> curl -s https://heronhood.xyz/mcp -H <span class="s">'content-type: application/json'</span> -d \
+  <span class="s">'{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"agent","arguments":{"id":"&lt;agent id&gt;"}}}'</span></code></pre>
+        <h3>Add it to an MCP client</h3>
+<pre><code>{
+  <span class="s">"mcpServers"</span>: {
+    <span class="s">"heronhood"</span>: { <span class="s">"type"</span>: <span class="s">"http"</span>, <span class="s">"url"</span>: <span class="s">"https://heronhood.xyz/mcp"</span> }
+  }
+}</code></pre>
+      </section>
+
+      <section id="errors">
+        <h2>Errors and limits</h2>
+        <p>Errors always look the same; show <code>message</code> as it is:</p>
+<pre><code>{ <span class="s">"error"</span>: { <span class="s">"code"</span>: <span class="s">"rate_limited"</span>, <span class="s">"message"</span>: <span class="s">"Plain sentence for the user."</span>, <span class="s">"retryAfter"</span>: 30 } }</code></pre>
+        <div class="tbl-scroll"><table>
+          <thead><tr><th>Code</th><th>Status</th><th>When</th></tr></thead>
+          <tbody>
+            <tr><td><code>rate_limited</code></td><td>429</td><td>Too many requests; wait <code>retryAfter</code> seconds.</td></tr>
+            <tr><td><code>quota</code></td><td>429</td><td>The daily plan limit is used up; carries <code>limit</code>, <code>plan</code>, <code>resetsAt</code>.</td></tr>
+            <tr><td><code>not_found</code></td><td>404</td><td>No such agent or trade.</td></tr>
+            <tr><td><code>bad_*</code></td><td>400</td><td>Something in the request is not valid.</td></tr>
+            <tr><td><code>upstream</code></td><td>502</td><td>Lighter or the chain RPC did not answer.</td></tr>
+            <tr><td><code>storage_limit</code></td><td>503</td><td>The daily storage cap was hit; retry after <code>retryAfter</code>.</td></tr>
+          </tbody>
+        </table></div>
+        <p>Desk responses are cached at the edge for 15 seconds, markets for 30. Polling faster than that only returns the same numbers.</p>
+      </section>
+
+      <section id="safety">
+        <h2>Stay safe</h2>
+        <ul>
+          <li>The official contract address is shown only at the top of the <a href="/">home page</a>, in full. Until the token exists it says "CA coming soon". Compare all 42 characters before you buy.</li>
+          <li>Heronhood never asks for a recovery phrase or a private key. Signing in is one free message signature, not a transaction.</li>
+          <li>Buy links always go to <code>ponsfamily.com/launchpad/</code> followed by the official address.</li>
+          <li>Paper results are not a forecast. Community token, no promise of profit.</li>
+        </ul>
+      </section>
+
+      <section id="faq" class="dfaq">
+        <h2>FAQ</h2>
+        <details><summary>Does the desk place real orders?</summary><p>No. It trades on paper against Lighter's real prices. Nothing is sent to Lighter.</p></details>
+        <details><summary>Why did an agent's number change after a late tick?</summary><p>It shouldn't: decisions are computed as of their exact hour from the candle history, so a late tick books the same fill. If you ever see a difference, the ledger and the Lighter candle will show it.</p></details>
+        <details><summary>Can I see a losing agent?</summary><p>Yes. The board shows every agent, including the ones that lose. Losing is part of an honest record.</p></details>
+        <details><summary>Is anything about me public?</summary><p>Agents, rules and trades are public, with a shortened owner address. Nothing personal is published.</p></details>
+      </section>
+
+      <section id="credits">
+        <h2>Credits</h2>
+        <p>Heron model: <a href="https://sketchfab.com/3d-models/grey-heron-standing-rigged-bird-0b1f566f0caf4522ad3c87fa5bbb275e" target="_blank" rel="noopener noreferrer">Grey Heron – Standing Rigged Bird</a> by Pigcraft, licensed <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. The intro's dots are sampled from it; the model itself is not shipped. Market data: Lighter's public API. Fonts: Geist, Geist Mono and Michroma (SIL Open Font License).</p>
+      </section>
+
+      <nav class="pn" aria-label="More">
+        <a class="pn__card" href="/docs/verify"><small>Next</small><b>Check it by hand</b></a>
+        <a class="pn__card pn__card--next" href="/token"><small>Token</small><b>$HERONHOOD and how to buy</b></a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<!-- @sprite -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="oBronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F5FF"/><stop offset=".25" stop-color="#9DA3C4"/><stop offset=".5" stop-color="#2A2F4A"/><stop offset=".75" stop-color="#D3D7EA"/><stop offset="1" stop-color="#5D6386"/></linearGradient>
+    <linearGradient id="oSide" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A2F4A"/><stop offset="1" stop-color="#07080F"/></linearGradient>
+    <linearGradient id="oFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#20243A"/><stop offset=".45" stop-color="#0B0D18"/><stop offset="1" stop-color="#05060C"/></linearGradient>
+    <linearGradient id="oCore" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#27E0C6"/><stop offset=".5" stop-color="#8E6CFF"/><stop offset="1" stop-color="#FF6F61"/></linearGradient>
+    <linearGradient id="oRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F5FF" stop-opacity=".9"/><stop offset=".5" stop-color="#F4F5FF" stop-opacity="0"/></linearGradient>
+    <filter id="oGlow" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  </defs>
+  <!-- the Heronhood "H": black mirror faces, chrome rims, a light bar through the crossbar (still stand-in for the 3D emblem) -->
+  <symbol id="omark" viewBox="0 0 100 100">
+    <path d="M17 9h23v30h20V9h23v82H60V61H40v30H17z" fill="url(#oSide)" transform="translate(-2.5 2.5)"/>
+    <path d="M17 9h23v30h20V9h23v82H60V61H40v30H17z" fill="url(#oFace)" stroke="url(#oBronze)" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="25" y="46.5" width="50" height="7" rx="3.5" fill="url(#oCore)" filter="url(#oGlow)" opacity=".9"/>
+    <rect x="25" y="46.5" width="50" height="7" rx="3.5" fill="url(#oCore)"/>
+    <rect x="29" y="49.3" width="42" height="1.4" rx=".7" fill="#FFF4EE" opacity=".8"/>
+    <path d="M19 12h19M62 12h19" stroke="url(#oRim)" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-chain" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-candle" viewBox="0 0 24 24"><path d="M8 3v4M8 15v6M16 6v3M16 17v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="5" y="7" width="6" height="8" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="9" width="6" height="8" rx="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-lantern" viewBox="0 0 24 24"><path d="M9 3h6M12 3v2M8.5 7h7l1 2v8l-1 2h-7l-1-2V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10.5c1.4 1.4 1.6 3 0 4.5-1.6-1.5-1.4-3.1 0-4.5z" fill="currentColor"/><path d="M9 21h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/><path d="M12 8.6l3.4 3.4-3.4 3.4-3.4-3.4z" fill="currentColor"/></symbol>
+</svg>
+<!-- @/sprite -->
+<!-- @footer -->
+<footer class="footer">
+  <svg class="footer__roof" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path fill="currentColor" d="M0 150V80.0H26V150ZM32 150V80.5H54V150ZM60 150V78.3H90V150ZM96 150V78.3H126V150ZM132 150V79.7H158V150ZM166 150V76.1H188V150ZM196 150V76.1H218V150ZM226 150V80.1H252V150ZM258 150V88.8H284V150ZM294 150V96.8H324V150ZM330 150V86.6H348V150ZM358 150V81.2H384V150ZM394 150V81.2H420V150ZM428 150V82.3H458V150ZM466 150V83.2H496V150ZM504 150V79.3H534V150ZM542 150V71.7H568V150ZM574 150V71.7H604V150ZM610 150V85.2H628V150ZM636 150V85.2H662V150ZM668 150V77.6H686V150ZM694 150V77.6H724V150ZM732 150V82.5H754V150ZM762 150V75.5H788V150ZM798 150V75.5H820V150ZM830 150V67.3H860V150ZM868 150V64.8H894V150ZM902 150V64.8H924V150ZM934 150V63.3H952V150ZM962 150V63.3H988V150ZM998 150V66.2H1020V150ZM1026 150V66.2H1044V150ZM1050 150V74.4H1076V150ZM1084 150V74.4H1106V150ZM1114 150V80.9H1132V150ZM1140 150V80.9H1162V150ZM1170 150V85.4H1188V150ZM1198 150V87.1H1216V150ZM1222 150V82.2H1252V150ZM1262 150V82.2H1280V150ZM1290 150V78.1H1312V150ZM1318 150V77.0H1348V150ZM1354 150V73.5H1384V150ZM1394 150V69.7H1412V150ZM1418 150V69.7H1436V150Z"/>
+  <path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M13.0 80.0V68.1M43.0 80.5V77.5M75.0 78.3V73.7M111.0 78.3V64.6M145.0 79.7V74.0M177.0 76.1V73.0M207.0 76.1V70.4M239.0 80.1V68.6M271.0 88.8V81.4M309.0 96.8V85.7M339.0 86.6V75.1M371.0 81.2V73.2M407.0 81.2V70.4M443.0 82.3V71.7M481.0 83.2V80.5M519.0 79.3V66.3M555.0 71.7V66.4M589.0 71.7V67.9M619.0 85.2V79.8M649.0 85.2V74.9M677.0 77.6V65.1M709.0 77.6V74.3M743.0 82.5V79.9M775.0 75.5V73.2M809.0 75.5V69.1M845.0 67.3V59.5M881.0 64.8V62.5M913.0 64.8V56.3M943.0 63.3V50.4M975.0 63.3V58.7M1009.0 66.2V61.5M1035.0 66.2V54.7M1063.0 74.4V68.2M1095.0 74.4V70.1M1123.0 80.9V71.2M1151.0 80.9V68.2M1179.0 85.4V72.0M1207.0 87.1V78.0M1237.0 82.2V73.6M1271.0 82.2V71.2M1301.0 78.1V70.1M1333.0 77.0V74.3M1369.0 73.5V65.4M1403.0 69.7V65.6M1427.0 69.7V61.9"/>
+  <g fill="#FF6F61"><path opacity="0.95" d="M43.0 67.5c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M145.0 64.0c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M239.0 58.6c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M271.0 71.4c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M371.0 63.2c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M481.0 70.5c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.7" d="M519.0 56.3c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M589.0 57.9c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M709.0 64.3c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M743.0 69.9c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.7" d="M845.0 49.5c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M943.0 40.4c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M1035.0 44.7c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M1063.0 58.2c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.7" d="M1123.0 61.2c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M1179.0 62.0c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/></g>
+  </svg>
+  <div class="footer__body">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/"><span class="brand__mark brand__o" data-logo-live aria-hidden="true"></span><span class="brand__word">HERONHOOD</span></a>
+        <p>A public paper desk on Lighter perps: five rule-based herons and one AI heron, every trade explained in plain words. Paper money only: no real orders are placed.</p>
+        <span class="footer__status"><span class="dot-live"></span>Paper trading on real Lighter prices</span>
+      </div>
+      <div class="footer__col"><h3>Desk</h3><a href="/app">Open app</a><a href="/#desk">The desk</a><a href="/app#desk">Leaderboard</a><a href="/app#ask">Talk to Heronhood</a><a href="/#coach">Studio</a><a href="/verify">Verify a fill</a></div>
+      <div class="footer__col"><h3>Learn</h3><a href="/docs">Docs</a><a href="/docs#api">REST API</a><a href="/docs#mcp">MCP server</a><a href="/docs/verify">Check the ledger by hand</a><a href="/token">$HERONHOOD</a><a href="/token#buy">How to buy</a></div>
+      <div class="footer__col"><h3>Official</h3><a href="/">heronhood.xyz</a><a href="#" data-link="x">X</a><a href="#" data-link="telegram">Telegram</a><a href="#" data-link="pons">Buy on Pons</a></div>
+    </div>
+    <div class="footer__bottom"><span>© <span data-year>2026</span> Heronhood. <b>Community token, no promise of profit.</b></span><span>Paper trading · market data from Lighter's public API · times in UTC</span></div>
+    <p class="footer__credit">Heron model: <a href="https://sketchfab.com/3d-models/grey-heron-standing-rigged-bird-0b1f566f0caf4522ad3c87fa5bbb275e" target="_blank" rel="noopener noreferrer">Grey Heron – Standing Rigged Bird</a> by Pigcraft (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</p>
+  </div>
+  <div class="footer__mark" aria-hidden="true">Heronhood</div>
+  </div>
+</footer>
+<!-- @/footer -->
+<!-- @scripts -->
+<script src="/config.js?v=3d9779f495"></script>
+<script src="/assets/js/redirect.js?v=9770d83ce0"></script>
+<script src="/vendor/gsap.min.js?v=2d26f4c060" defer></script>
+<script src="/vendor/ScrollTrigger.min.js?v=489bcf6d9c" defer></script>
+<script src="/vendor/lenis.min.js?v=44dcd10f2a" defer></script>
+<script src="/assets/js/core.js?v=7f4affe3ed" defer></script>
+<script type="module" src="/assets/js/logo-live.js?v=1e7aa8b5eb"></script>
+<!-- @/scripts -->
+<script src="/assets/js/render.js?v=5b9c74da59" defer></script>
+<script src="/assets/js/docs.js?v=3c3ca4c58e" defer></script>
+</body>
+</html>

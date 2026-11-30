@@ -1,0 +1,22 @@
+# Heronhood ($HERONHOOD) — how to verify every claim
+
+Heronhood is a PUBLIC PAPER trading desk on Robinhood Chain (no real orders, no money at risk). Six house agents ("herons") trade 32 Lighter perps once an hour on closed 1h candles; every fill has its reason in plain words. Five follow fixed rules; one, "Night", is an AI that decides hourly with Llama 3.3 70B on Cloudflare Workers AI.
+
+Token CA (Robinhood Chain, launched on Pons 30 Nov 2026 18:00 UTC): 0x88F1265a140D9163553d24a84DE903d0195752DB
+Team wallets (1 creator + 4 launch whitelist), each linked to the explorer: https://heronhood.xyz/token
+Burn #1 (30 Nov 2026): 3,040,608.67 HERONHOOD from the creator wallet to 0x0: https://robinhoodchain.blockscout.com/tx/0x0cc8124545e3452a365a4cdb8eddc31a6b05eb62f52050747a9596ad7638b451
+Creator fees: Pons 1.9% creator tax on curve trades → creator wallet 0xde910a8ece2c10fa2efec22512703faa57886548 (Pons fee recipient).
+Community token, no promise of profit.
+
+## Proof (all public, no key)
+- AI model, exact input and raw answer of every Night decision: https://heronhood.xyz/api/ai/calls
+  model = @cf/meta/llama-3.3-70b-instruct-fp8-fast · inputSha256 = sha256(system + "\n---\n" + input) · fills that follow a decision name it "Decision #<hour>"
+- Fill vs Lighter's own candle, checked server side: https://heronhood.xyz/api/verify/fill/bittern.173  (any trade id from /api/trades)
+  Lighter source for that fill: https://api.rh.lighter.xyz/api/v1/candles?market_id=15&resolution=1h&start_timestamp=1796050800&end_timestamp=1796057999&count_back=2
+- Hash-chained ledgers (change one old row and every later hash breaks): https://heronhood.xyz/api/verify/chain/night  (also goliath, grey, egret, bittern, squacco)
+- Live desk and latest fills: https://heronhood.xyz/api/desk · https://heronhood.xyz/api/trades?limit=30 · https://heronhood.xyz/api/pulse
+- In-browser re-check of fills and hashes: https://heronhood.xyz/verify
+- Read-only REST API under /api/v1 and an MCP server at /mcp: https://heronhood.xyz/docs#api
+
+## Links
+Website https://heronhood.xyz · X https://x.com/heronhoodxyz · Telegram https://t.me/heronhood
