@@ -460,6 +460,30 @@ async function tgPulse(env) {
   return out;
 }
 
+/* ---------------- /api/pons/stats: the coin's road to migration, live from Pons + Blockscout (cached 20 s per isolate) ---------------- */
+let PSTATS = { at: 0, v: null };
+async function apiPonsStats(env) {
+  if (PSTATS.v && Date.now() - PSTATS.at < 20000) return J(PSTATS.v);
+  const c = await liveCfg(env);
+  if (!/^0x[0-9a-fA-F]{40}$/.test(c.ca)) return J({ live: false, note: 'The contract address is not published yet.' });
+  const ca = c.ca.toLowerCase();
+  const [L, E, H] = await Promise.all([jget(PONS + ca), jget(PONS + ca + '?view=creator-earnings'), jget(EXPLORER + '/api/v2/tokens/' + ca + '/counters')]);
+  if (!L) return J({ live: true, ca: c.ca, error: 'Pons did not answer, try again in a minute.' });
+  const num = (x) => (x == null || x === '' || isNaN(+x) ? null : +x);
+  const v = {
+    live: true, ca: c.ca, at: Math.floor(Date.now() / 1000), stage: L.stage || null, graduated: L.stage === 'graduated' || !!L.graduatedAt,
+    raisedEth: num(L.raisedQuote), thresholdEth: num(L.thresholdQuote), progressPct: L.progress != null ? Math.round(+L.progress * 10000) / 100 : null,
+    marketCapUsd: num(L.marketCapUsd), priceUsd: num(L.priceUsd), volumeUsd: num(L.volumeUsd), volumeEth: num(L.volumeQuote), trades: num(L.tradeCount),
+    holders: H ? num(H.token_holders_count) : null, transfers: H ? num(H.transfers_count) : null,
+    creatorTaxPct: L.creatorTaxBps != null ? L.creatorTaxBps / 100 : null, creatorFeesEth: E ? num(E.quote) : null, creatorWallet: (L.fees && L.fees.creatorRecipient) || L.deployer || null,
+    whitelisted: num(L.whitelisted), launchedAt: num(L.createdAt), lastTradeAt: num(L.lastTradeAt), graduatedAt: num(L.graduatedAt), poolId: L.poolId || null,
+    burns: [{ n: 1, at: '2026-11-30', amount: 3040608.67, tx: '0x0cc8124545e3452a365a4cdb8eddc31a6b05eb62f52050747a9596ad7638b451' }],
+    sources: { pons: 'https://ponsfamily.com/api/launches/' + ca, earnings: 'https://ponsfamily.com/api/launches/' + ca + '?view=creator-earnings', holders: EXPLORER + '/api/v2/tokens/' + ca + '/counters', page: 'https://ponsfamily.com/launchpad/' + c.ca },
+  };
+  PSTATS = { at: Date.now(), v };
+  return J(v);
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url), p = url.pathname.replace(/\/+$/, ''), m = request.method;
@@ -468,6 +492,7 @@ export default {
       if (p === '/api/tg/hook' && m === 'POST') return await apiTgHook(request, env, ctx);
       if (p === '/api/tg/setup' && m === 'GET') { limit('tgsetup|' + ipOf(request), 5, 60000); return await apiTgSetup(env, request); }
       if (p === '/api/tg/pulse' && m === 'GET') { limit('tgpulse|' + ipOf(request), 10, 60000); return J(await tgPulse(env)); }
+      if (p === '/api/pons/stats' && m === 'GET') { limit('pstats|' + ipOf(request), 60, 60000); return await apiPonsStats(env); }
       if (p === '/api/rpc' && m === 'POST') return await apiRpc(request);
       if (p === '/api/prices' && m === 'GET') return await apiPrices(env, request, ctx);
       const lf = p.match(/^\/api\/lifi\/([a-z]+)$/); if (lf && m === 'GET') return await apiLifi(env, request, lf[1]);
