@@ -8,7 +8,7 @@
    GPUs / 45 on strong ones, drawn only while the tab is visible, quality steps down by itself if frames run long.
    Reduced motion: one still frame, redrawn on resize.
 
-   import { startField } from './home-field.js?v=c8a6506b38';  const f = startField({ quality: 'high' | 'low', target: () => ({x, y}) | null }) */
+   import { startField } from './home-field.js?v=26422118b5';  const f = startField({ quality: 'high' | 'low', target: () => ({x, y}) | null }) */
 
 const TAU = Math.PI * 2;
 const clamp = (x, a = 0, b = 1) => (x < a ? a : x > b ? b : x);

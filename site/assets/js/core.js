@@ -467,7 +467,7 @@
     const mode = D.body.dataset.sky; if (!mode) return;
     if (!$('.sky')) { const el = D.createElement('div'); el.className = 'sky' + (mode === 'calm' ? ' sky--calm' : ''); el.setAttribute('aria-hidden', 'true'); el.innerHTML = '<div class="sky__grid"></div><div class="sky__still"></div>'; D.body.prepend(el); }
     if (Q.get('sky') === '0') return;
-    const go = () => import('./home-night.js?v=03548412ab').then((m) => {
+    const go = () => import('./home-night.js?v=ba638668d6').then((m) => {
       skyH = m.startSky({ mode, quality: quality() === 'high' ? 'high' : 'low' });
       window.HD.sky = skyH; D.dispatchEvent(new CustomEvent('hd:sky', { detail: skyH }));
     }).catch(() => { /* the CSS sky stays */ });

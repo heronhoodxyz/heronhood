@@ -8,7 +8,7 @@
                    answers), Lighter for prices and candles. Reduced motion / no GSAP: plain flow, same content. */
 import { initIntro, mountHeron } from './home-intro.js?v=0b45403e14';
 import { initEmblem, initRail } from './home-emblem.js?v=efb961c2b1';
-import { startField } from './home-field.js?v=84a262fa03';
+import { startField } from './home-field.js?v=d0c6d63c06';
 import { initGlobe } from './home-globe.js?v=43b044489e';
 import { initCoach } from './home-coach.js?v=6169293a20';
 import { markets, candles as getCandles, lighterCandle, px, pct, CRYPTO, MARKETS } from './home-lighter.js?v=052eab082d';

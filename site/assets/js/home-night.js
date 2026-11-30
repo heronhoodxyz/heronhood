@@ -1,6 +1,6 @@
 /* HERONHOOD: the night desk behind every page with body[data-sky] (loaded by core.js after first paint). ES module, no dependencies.
 
-   import { startSky } from './home-night.js?v=03548412ab';
+   import { startSky } from './home-night.js?v=ba638668d6';
    const sky = startSky({ mode: 'full' | 'calm', quality: 'high' | 'low' });
    sky.burst(x, y, n)      // a puff of sparks at a viewport point (gold buttons, the CA copy)
    sky.setDim(k)           // 0..1: 1 = something covers the whole screen, drawing stops
