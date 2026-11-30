@@ -45,6 +45,7 @@ window.HERONHOOD = {
   links: {
     x: 'https://x.com/heronhoodxyz',          // https://x.com/<handle> — set by launch.py x=
     telegram: 'https://t.me/heronhood',   // https://t.me/<channel> — set by launch.py tg=
+    github: 'https://github.com/heronhoodxyz/heronhood',   // public source code (repo heronhood)
     pons: 'https://ponsfamily.com/launchpad/0x88F1265a140D9163553d24a84DE903d0195752DB',       // empty = automatic: https://ponsfamily.com/launchpad/<CA>
   },
 

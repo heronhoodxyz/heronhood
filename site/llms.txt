@@ -19,4 +19,4 @@ Community token, no promise of profit.
 - Read-only REST API under /api/v1 and an MCP server at /mcp: https://heronhood.xyz/docs#api
 
 ## Links
-Website https://heronhood.xyz · X https://x.com/heronhoodxyz · Telegram https://t.me/heronhood
+Website https://heronhood.xyz · X https://x.com/heronhoodxyz · Telegram https://t.me/heronhood · Source code https://github.com/heronhoodxyz/heronhood
