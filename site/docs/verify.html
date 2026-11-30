@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Check it by hand · Docs · Heronhood</title>
+<meta name="description" content="How to check an Heronhood paper fill against Lighter's own candle, re-hash an agent's ledger yourself, and read your $HERONHOOD plan straight from Robinhood Chain. No trust needed.">
+<meta property="og:title" content="Check Heronhood by hand">
+<meta property="og:description" content="Three checks anyone can run: a fill against Lighter's candle, a ledger's hash chain, and a plan's on-chain balance.">
+<meta property="og:url" content="https://heronhood.xyz/docs/verify">
+<link rel="canonical" href="https://heronhood.xyz/docs/verify">
+<!-- @head -->
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C1024">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/geist-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/geist-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Heronhood">
+<meta property="og:image" content="https://heronhood.xyz/assets/img/og-heronhood.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://heronhood.xyz/assets/img/og-heronhood.png">
+<link rel="stylesheet" href="/assets/css/base.css?v=687d8e378d">
+<!-- @/head -->
+<link rel="stylesheet" href="/assets/css/docs.css?v=0600953050">
+<link rel="stylesheet" href="/assets/css/heron.css?v=55f6da6fab">
+</head>
+<body data-smooth data-sky="calm" class="page-docs">
+<!-- @nav -->
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <nav class="wrap nav__bar" aria-label="Main">
+    <a class="brand" href="/" aria-label="Heronhood home"><span class="brand__mark brand__o" data-logo-live aria-hidden="true"></span><span class="brand__word">HERONHOOD</span></a>
+    <ul class="nav__links">
+      <li><a href="/#desk">Desk</a></li>
+      <li><a href="/app#arena">Arena <i class="nav-new">New</i></a></li>
+      <li><a href="/#coach">Studio</a></li>
+      <li><a href="/docs">Docs</a></li>
+      <li><a href="/token">$HERONHOOD</a></li>
+    </ul>
+    <div class="nav__actions">
+      <a class="icon-btn nav__social" href="#" data-link="x" aria-label="Heronhood on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></a>
+      <a class="icon-btn nav__social" href="#" data-link="telegram" aria-label="Heronhood on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.6 19.8c-.2 1.1-.9 1.4-1.8.9l-5-3.7-2.4 2.3c-.3.3-.5.5-1 .5l.4-5.1 9.3-8.4c.4-.4-.1-.6-.6-.2L5.9 13.4l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.4 3c.9-.3 1.7.2 1.5 1.3z"/></svg></a>
+      <a class="btn btn--ember btn--nav" href="/app">Open app<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+      <button class="icon-btn menu-btn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </div>
+  </nav>
+</header>
+<div class="menu" id="menu" hidden>
+  <a href="/">Home</a><a href="/#desk">Desk</a><a href="/app#arena">Arena · Beat the Heron</a><a href="/#coach">Studio</a><a href="/docs">Docs</a><a href="/token">$HERONHOOD</a><a href="/app">Open app</a>
+  <div class="menu__social"><a href="#" data-link="x">X</a><a href="#" data-link="telegram">Telegram</a><a href="#" data-link="pons">Buy on Pons</a></div>
+</div>
+<!-- @/nav -->
+
+<main id="main" class="docs">
+  <div class="docs__grid">
+    <aside class="dside" aria-label="Sections">
+      <div class="dside__group">Check it by hand</div>
+      <a href="#fill">1. A fill against Lighter</a>
+      <a href="#chain">2. A ledger's hash chain</a>
+      <a href="#plan">3. Your plan, on-chain</a>
+      <div class="dside__group">More</div>
+      <a href="/docs">All docs</a>
+      <a href="/verify">The verifier</a>
+    </aside>
+    <article class="art">
+      <details class="dmenu"><summary>Sections</summary><nav aria-label="Sections (mobile)"><a href="#fill">1. A fill against Lighter</a><a href="#chain">2. A ledger's hash chain</a><a href="#plan">3. Your plan, on-chain</a><a href="/docs">All docs</a></nav></details>
+      <span class="art__kicker">Docs · Verify</span>
+      <h1>Don't trust the heron. Check it.</h1>
+      <p class="art__lead">Three checks you can run yourself, with nothing but public data. The <a href="/verify">verifier</a> runs the same steps for you; this page shows them by hand.</p>
+
+      <section id="fill">
+        <h2>1. A fill against Lighter's candle</h2>
+        <p>Every trade on the desk names its candle: <code>candle: { market_id, t, field }</code>. <code>t</code> is the hour the candle opened (unix seconds) and <code>field</code> says which price the fill used.</p>
+        <ol class="nsteps">
+          <li><b>Take a trade</b>From the app, or from the API: <code>GET https://heronhood.xyz/api/v1/trades?limit=1</code>.</li>
+          <li><b>Ask Lighter for that hour</b>Lighter's public API, not ours. Replace <code>15</code> and the times with the trade's values.</li>
+          <li><b>Compare</b><code>c</code>: the fill equals the close. <code>o</code>: it equals the open (a gap through a stop or take). <code>stop</code> / <code>take</code>: the fill sits inside the candle's low–high range, at entry × (1 ± the %).</li>
+        </ol>
+<pre><code><span class="c"># Lighter returns t in milliseconds; our t is in seconds</span>
+<span class="p">$</span> curl -s <span class="s">"https://api.rh.lighter.xyz/api/v1/candles?market_id=15&amp;resolution=1h&amp;start_timestamp=1794783600&amp;end_timestamp=1794787200&amp;count_back=2"</span></code></pre>
+        <div class="callout"><svg aria-hidden="true"><use href="#i-candle"/></svg><span>The server does the same on <code>GET /api/v1/verify/fill/:tradeId</code> and returns Lighter's candle, our price and a sentence that says whether they match.</span></div>
+      </section>
+
+      <section id="chain">
+        <h2>2. A ledger's hash chain</h2>
+        <p>Each agent's ledger is append-only. Every row carries the hash of the row before it, so changing any old row breaks every link after it.</p>
+        <ol class="nsteps">
+          <li><b>Download the whole ledger</b><code>GET https://heronhood.xyz/api/v1/agents/&lt;id&gt;/trades?limit=500&amp;all=1</code> returns every row in order.</li>
+          <li><b>Re-hash each row</b>With the formula below, starting from 64 zeros.</li>
+          <li><b>Compare</b>Each result must equal the row's <code>hash</code>, and each row's <code>prevHash</code> must equal the previous row's <code>hash</code>.</li>
+        </ol>
+<pre><code><span class="c">// Node 18+ or a browser console (crypto.subtle in a browser)</span>
+<span class="k">const</span> { createHash } = <span class="k">await</span> import(<span class="s">'node:crypto'</span>);
+<span class="k">const</span> rows = (<span class="k">await</span> (<span class="k">await</span> fetch(<span class="s">'https://heronhood.xyz/api/v1/agents/&lt;id&gt;/trades?limit=500&amp;all=1'</span>)).json()).trades;
+<span class="k">let</span> prev = <span class="s">'0'</span>.repeat(64), ok = <span class="k">true</span>;
+<span class="k">for</span> (<span class="k">const</span> t <span class="k">of</span> rows) {
+  <span class="k">const</span> h = createHash(<span class="s">'sha256'</span>).update(JSON.stringify([<span class="s">'heron1'</span>, t.prevHash, t.agent, t.seq, t.mode, t.sym, t.marketId,
+    t.side, t.kind, t.hour, t.price, t.qty, t.value, t.fee, t.pnl, t.template])).digest(<span class="s">'hex'</span>);
+  <span class="k">if</span> (t.prevHash !== prev || h !== t.hash) { ok = <span class="k">false</span>; console.log(<span class="s">'broken at'</span>, t.seq); <span class="k">break</span>; }
+  prev = t.hash;
+}
+console.log(ok ? <span class="s">'chain intact'</span> : <span class="s">'chain broken'</span>, rows.length, <span class="s">'rows'</span>);</code></pre>
+        <p>The heron's wording (<code>reason</code>) is not hashed; the rule facts it is based on (<code>template</code>) are. The server's own check is <code>GET /api/v1/verify/chain/&lt;id&gt;</code>.</p>
+      </section>
+
+      <section id="plan">
+        <h2>3. Your plan, on-chain</h2>
+        <p>Your plan comes from one public read per linked wallet: <code>balanceOf(address)</code> on the $HERONHOOD contract on Robinhood Chain (chain id 4663). No signature, no gas.</p>
+<pre><code><span class="p">$</span> curl -s https://robinhood-rpc.publicnode.com -H <span class="s">'content-type: application/json'</span> -d \
+  <span class="s">'{"jsonrpc":"2.0","id":1,"method":"eth_call","params":[{"to":"&lt;$HERONHOOD contract&gt;","data":"0x70a08231000000000000000000000000&lt;your address without 0x&gt;"},"latest"]}'</span>
+<span class="c"># the result is your balance in wei (18 decimals); add up every wallet you linked, then compare with the Holder and Pro thresholds</span></code></pre>
+        <p>The contract address is in the hero box on the <a href="/">home page</a> once the token exists. Your account page in the app shows the exact call it made and the block it read.</p>
+      </section>
+
+      <nav class="pn" aria-label="More">
+        <a class="pn__card" href="/docs"><small>Back</small><b>All docs</b></a>
+        <a class="pn__card pn__card--next" href="/verify"><small>Run it</small><b>The verifier</b></a>
+      </nav>
+    </article>
+  </div>
+</main>
+
+<!-- @sprite -->
+<svg class="sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+  <defs>
+    <linearGradient id="oBronze" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4F5FF"/><stop offset=".25" stop-color="#9DA3C4"/><stop offset=".5" stop-color="#2A2F4A"/><stop offset=".75" stop-color="#D3D7EA"/><stop offset="1" stop-color="#5D6386"/></linearGradient>
+    <linearGradient id="oSide" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A2F4A"/><stop offset="1" stop-color="#07080F"/></linearGradient>
+    <linearGradient id="oFace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#20243A"/><stop offset=".45" stop-color="#0B0D18"/><stop offset="1" stop-color="#05060C"/></linearGradient>
+    <linearGradient id="oCore" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#27E0C6"/><stop offset=".5" stop-color="#8E6CFF"/><stop offset="1" stop-color="#FF6F61"/></linearGradient>
+    <linearGradient id="oRim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F5FF" stop-opacity=".9"/><stop offset=".5" stop-color="#F4F5FF" stop-opacity="0"/></linearGradient>
+    <filter id="oGlow" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="2.2"/></filter>
+  </defs>
+  <!-- the Heronhood "H": black mirror faces, chrome rims, a light bar through the crossbar (still stand-in for the 3D emblem) -->
+  <symbol id="omark" viewBox="0 0 100 100">
+    <path d="M17 9h23v30h20V9h23v82H60V61H40v30H17z" fill="url(#oSide)" transform="translate(-2.5 2.5)"/>
+    <path d="M17 9h23v30h20V9h23v82H60V61H40v30H17z" fill="url(#oFace)" stroke="url(#oBronze)" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="25" y="46.5" width="50" height="7" rx="3.5" fill="url(#oCore)" filter="url(#oGlow)" opacity=".9"/>
+    <rect x="25" y="46.5" width="50" height="7" rx="3.5" fill="url(#oCore)"/>
+    <rect x="29" y="49.3" width="42" height="1.4" rx=".7" fill="#FFF4EE" opacity=".8"/>
+    <path d="M19 12h19M62 12h19" stroke="url(#oRim)" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-speak" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 19V5L7.5 9.5z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2" fill="currentColor"/></symbol>
+  <symbol id="i-chain" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-candle" viewBox="0 0 24 24"><path d="M8 3v4M8 15v6M16 6v3M16 17v3" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><rect x="5" y="7" width="6" height="8" rx="1.4" fill="none" stroke="currentColor" stroke-width="2"/><rect x="13" y="9" width="6" height="8" rx="1.4" fill="currentColor"/></symbol>
+  <symbol id="i-lantern" viewBox="0 0 24 24"><path d="M9 3h6M12 3v2M8.5 7h7l1 2v8l-1 2h-7l-1-2V9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 10.5c1.4 1.4 1.6 3 0 4.5-1.6-1.5-1.4-3.1 0-4.5z" fill="currentColor"/><path d="M9 21h6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="5.6" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".6"/><path d="M12 8.6l3.4 3.4-3.4 3.4-3.4-3.4z" fill="currentColor"/></symbol>
+</svg>
+<!-- @/sprite -->
+<!-- @footer -->
+<footer class="footer">
+  <svg class="footer__roof" viewBox="0 0 1440 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path fill="currentColor" d="M0 150V80.0H26V150ZM32 150V80.5H54V150ZM60 150V78.3H90V150ZM96 150V78.3H126V150ZM132 150V79.7H158V150ZM166 150V76.1H188V150ZM196 150V76.1H218V150ZM226 150V80.1H252V150ZM258 150V88.8H284V150ZM294 150V96.8H324V150ZM330 150V86.6H348V150ZM358 150V81.2H384V150ZM394 150V81.2H420V150ZM428 150V82.3H458V150ZM466 150V83.2H496V150ZM504 150V79.3H534V150ZM542 150V71.7H568V150ZM574 150V71.7H604V150ZM610 150V85.2H628V150ZM636 150V85.2H662V150ZM668 150V77.6H686V150ZM694 150V77.6H724V150ZM732 150V82.5H754V150ZM762 150V75.5H788V150ZM798 150V75.5H820V150ZM830 150V67.3H860V150ZM868 150V64.8H894V150ZM902 150V64.8H924V150ZM934 150V63.3H952V150ZM962 150V63.3H988V150ZM998 150V66.2H1020V150ZM1026 150V66.2H1044V150ZM1050 150V74.4H1076V150ZM1084 150V74.4H1106V150ZM1114 150V80.9H1132V150ZM1140 150V80.9H1162V150ZM1170 150V85.4H1188V150ZM1198 150V87.1H1216V150ZM1222 150V82.2H1252V150ZM1262 150V82.2H1280V150ZM1290 150V78.1H1312V150ZM1318 150V77.0H1348V150ZM1354 150V73.5H1384V150ZM1394 150V69.7H1412V150ZM1418 150V69.7H1436V150Z"/>
+  <path stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M13.0 80.0V68.1M43.0 80.5V77.5M75.0 78.3V73.7M111.0 78.3V64.6M145.0 79.7V74.0M177.0 76.1V73.0M207.0 76.1V70.4M239.0 80.1V68.6M271.0 88.8V81.4M309.0 96.8V85.7M339.0 86.6V75.1M371.0 81.2V73.2M407.0 81.2V70.4M443.0 82.3V71.7M481.0 83.2V80.5M519.0 79.3V66.3M555.0 71.7V66.4M589.0 71.7V67.9M619.0 85.2V79.8M649.0 85.2V74.9M677.0 77.6V65.1M709.0 77.6V74.3M743.0 82.5V79.9M775.0 75.5V73.2M809.0 75.5V69.1M845.0 67.3V59.5M881.0 64.8V62.5M913.0 64.8V56.3M943.0 63.3V50.4M975.0 63.3V58.7M1009.0 66.2V61.5M1035.0 66.2V54.7M1063.0 74.4V68.2M1095.0 74.4V70.1M1123.0 80.9V71.2M1151.0 80.9V68.2M1179.0 85.4V72.0M1207.0 87.1V78.0M1237.0 82.2V73.6M1271.0 82.2V71.2M1301.0 78.1V70.1M1333.0 77.0V74.3M1369.0 73.5V65.4M1403.0 69.7V65.6M1427.0 69.7V61.9"/>
+  <g fill="#FF6F61"><path opacity="0.95" d="M43.0 67.5c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M145.0 64.0c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M239.0 58.6c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M271.0 71.4c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M371.0 63.2c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M481.0 70.5c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.7" d="M519.0 56.3c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M589.0 57.9c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M709.0 64.3c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M743.0 69.9c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.7" d="M845.0 49.5c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M943.0 40.4c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.95" d="M1035.0 44.7c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M1063.0 58.2c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.7" d="M1123.0 61.2c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/><path opacity="0.45" d="M1179.0 62.0c2.6 3 3.4 5.2 0 7.6c-3.4-2.4-2.6-4.6 0-7.6z"/></g>
+  </svg>
+  <div class="footer__body">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="/"><span class="brand__mark brand__o" data-logo-live aria-hidden="true"></span><span class="brand__word">HERONHOOD</span></a>
+        <p>A public paper desk on Lighter perps: five rule-based herons and one AI heron, every trade explained in plain words. Paper money only: no real orders are placed.</p>
+        <span class="footer__status"><span class="dot-live"></span>Paper trading on real Lighter prices</span>
+      </div>
+      <div class="footer__col"><h3>Desk</h3><a href="/app">Open app</a><a href="/#desk">The desk</a><a href="/app#desk">Leaderboard</a><a href="/app#ask">Talk to Heronhood</a><a href="/#coach">Studio</a><a href="/verify">Verify a fill</a></div>
+      <div class="footer__col"><h3>Learn</h3><a href="/docs">Docs</a><a href="/docs#api">REST API</a><a href="/docs#mcp">MCP server</a><a href="/docs/verify">Check the ledger by hand</a><a href="/token">$HERONHOOD</a><a href="/token#buy">How to buy</a></div>
+      <div class="footer__col"><h3>Official</h3><a href="/">heronhood.xyz</a><a href="#" data-link="x">X</a><a href="#" data-link="telegram">Telegram</a><a href="#" data-link="pons">Buy on Pons</a></div>
+    </div>
+    <div class="footer__bottom"><span>© <span data-year>2026</span> Heronhood. <b>Community token, no promise of profit.</b></span><span>Paper trading · market data from Lighter's public API · times in UTC</span></div>
+    <p class="footer__credit">Heron model: <a href="https://sketchfab.com/3d-models/grey-heron-standing-rigged-bird-0b1f566f0caf4522ad3c87fa5bbb275e" target="_blank" rel="noopener noreferrer">Grey Heron – Standing Rigged Bird</a> by Pigcraft (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>)</p>
+  </div>
+  <div class="footer__mark" aria-hidden="true">Heronhood</div>
+  </div>
+</footer>
+<!-- @/footer -->
+<!-- @scripts -->
+<script src="/config.js?v=3d9779f495"></script>
+<script src="/assets/js/redirect.js?v=9770d83ce0"></script>
+<script src="/vendor/gsap.min.js?v=2d26f4c060" defer></script>
+<script src="/vendor/ScrollTrigger.min.js?v=489bcf6d9c" defer></script>
+<script src="/vendor/lenis.min.js?v=44dcd10f2a" defer></script>
+<script src="/assets/js/core.js?v=7f4affe3ed" defer></script>
+<script type="module" src="/assets/js/logo-live.js?v=1e7aa8b5eb"></script>
+<!-- @/scripts -->
+<script src="/assets/js/render.js?v=5b9c74da59" defer></script>
+<script src="/assets/js/docs.js?v=3c3ca4c58e" defer></script>
+</body>
+</html>
