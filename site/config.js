@@ -38,9 +38,9 @@ window.HERONHOOD = {
   holderMin: 1000000,  // Holder
   proMin: 5000000,     // Pro
 
-  // Buyback & burn proof: the public wallet that receives creator fees and the burn address it sends bought tokens to.
-  treasury: '',        // set when the dev wallet is known; '' = proof page says "starts after launch"
-  burn: '0x000000000000000000000000000000000000dEaD',
+  // Burns: tokens the creator wallet sent to the zero address, each one listed on /token with its transaction.
+  // There is no buyback program: nothing is bought back with fees, and none is promised.
+  burn: '0x0000000000000000000000000000000000000000',
 
   links: {
     x: 'https://x.com/heronhoodxyz',          // https://x.com/<handle> — set by launch.py x=
