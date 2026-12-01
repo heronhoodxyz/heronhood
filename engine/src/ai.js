@@ -1,6 +1,6 @@
 /* HERONHOOD engine · the AI heron ("Night"). Unlike the five house herons (fixed rules), Night's trades are decided by a language
    model: after each hourly close, Llama 3.3 70B on Workers AI reads a snapshot of 12 markets (numbers computed from Lighter's
-   closed candles) plus its own book, and answers JSON: what to sell, at most 2 markets to buy, one-line reasons. The engine then
+   closed candles) plus its own book, and answers JSON: a hold-or-sell call with a reason for every open position, at most 2 markets to buy, one-line reasons. The engine then
    fills those decisions on paper exactly like every other agent (10% of the book, 3% stop, 6% target, 48h limit, hash-chained).
    Every decision is stored and public: the exact input text, its sha256, the model, the raw output (GET /api/ai/calls).
    If the model is not available or answers badly, Night makes no new trades that hour (stops and targets still apply). */
@@ -8,24 +8,25 @@
 const AI_HERON = { id: 'night', name: 'Night', markets: ['BTC', 'ETH', 'SOL', 'HYPE', 'XRP', 'SPY', 'QQQ', 'NVDA', 'TSLA', 'AAPL', 'MSFT', 'META'] };
 const AI_RULE = { markets: AI_HERON.markets, entry: { all: [] }, exit: { stopPct: 3, takePct: 6, maxHold: 48, any: [] }, sizePct: 10, ai: true };
 const AI_PLAIN = {
-  summary: 'An AI heron: every hour Llama 3.3 70B reads a snapshot of 12 markets and its own book, then decides what to sell and at most two markets to buy, with a one-line reason. Each position is 10% of the book with a 3% stop, a 6% target and a 48-hour limit. Every decision is public: the exact input, the model and its raw answer.',
-  entry: ['Each hour the model picks at most 2 markets to buy, or none.'], exit: ['Stop loss 3% under the entry price.', 'Take profit 6% over the entry price.', 'The model can sell any open position at an hourly close.', 'Sell after 48 hours at the latest.'],
+  summary: 'An AI heron: every hour Llama 3.3 70B reads a snapshot of 12 markets and its own book, then gives a hold-or-sell call with a reason for every open position and picks at most two markets to buy (up to 6 positions). Each position is 10% of the book with a 3% stop, a 6% target and a 48-hour limit. Every decision is public: the exact input, the model and its raw answer.',
+  entry: ['Each hour the model picks at most 2 markets to buy, or none.'], exit: ['Stop loss 3% under the entry price.', 'Take profit 6% over the entry price.', 'Every hour the model reviews each open position and keeps or sells it, with a reason.', 'Sell after 48 hours at the latest.'],
   markets: AI_HERON.markets.join(', '), size: '10% of the book per position, long only, no leverage.', ai: true,
 };
 const AI_SCHEMA = { type: 'object', properties: {
   view: { type: 'string' },
+  hold: { type: 'array', items: { type: 'object', properties: { sym: { type: 'string' }, why: { type: 'string' } }, required: ['sym', 'why'] } },
   sell: { type: 'array', items: { type: 'object', properties: { sym: { type: 'string' }, why: { type: 'string' } }, required: ['sym', 'why'] } },
   buy: { type: 'array', items: { type: 'object', properties: { sym: { type: 'string' }, why: { type: 'string' } }, required: ['sym', 'why'] } },
-}, required: ['view', 'sell', 'buy'] };
+}, required: ['view', 'hold', 'sell', 'buy'] };
 const AI_SYS = `You run "Night", the AI heron on the Heronhood PAPER trading desk (simulated money, long only, no leverage, Lighter perps on Robinhood Chain).
-Once an hour you get a snapshot of 12 markets computed from closed 1h candles, and your own book. Decide:
-- sell: which of YOUR open positions to close now (only symbols you hold),
+Once an hour you get a snapshot of 12 markets computed from closed 1h candles, and your own book. You manage the book actively. Decide:
+- hold and sell: review EVERY open position you hold. Put each one in "hold" (keep it) or in "sell" (close it now), each with its own reason. No open position may be left out.
 - buy: at most 2 markets to open now (only symbols from the table that you do not hold), or none.
-Every new position is 10% of the book with a fixed 3% stop, 6% target and 48-hour limit; you do not set sizes or levels.
-Be selective, but be consistent: if your view names a market with a clear setup (trend with room to run, or a stretched move likely to revert) and you have cash, buy it.
-An empty buy list should not be your default: when you hold fewer than 3 positions and have cash, look for the best one or two setups (for example above EMA20 with RSI14 between 50 and 70 and room left in the 24h range, or RSI14 under 30 near the bottom of the range) and buy them. Buy nothing only when no market fits, and then say why in the view.
-Sell a position when its setup is gone (for example it fell below EMA20 with a weak RSI14), not just because it moved a little.
-"why": one full sentence of 10 to 20 words in plain English: your own reasoning, naming at least two numbers from the snapshot (RSI14, 1h/6h/24h change, range position). Example: "RSI14 is 39 and it sits at 24% of its 24h range, so a bounce toward EMA20 looks likely." Never answer with bare numbers. "view": one sentence on the market with at least one number. Answer JSON only.`;
+Every new position is 10% of the book with a fixed 3% stop, 6% target and 48-hour limit; you do not set sizes or levels. You may hold up to 6 positions.
+When you hold fewer than 5 positions and have cash, buy the best one or two setups in the table, for example above EMA20 with RSI14 between 50 and 70 and room left in the 24h range, or RSI14 under 35 near the bottom of the range. Buy nothing only when no market fits, and then name in the view the closest candidate and what it is missing.
+Sell a position when its setup is gone (for example it fell below EMA20 with RSI14 under 45 and a falling 6h change), when it has been flat for a long time while a clearly better setup needs the cash, or when it is stretched (RSI14 over 75 near the top of the range). Keep it when the setup still holds.
+"why": one full sentence of 10 to 20 words in plain English: your own reasoning for THAT market, naming at least two of its numbers from the snapshot (RSI14, 1h/6h/24h change, range position, your entry or P&L). Example: "RSI14 is 39 and it sits at 24% of its 24h range, so a bounce toward EMA20 looks likely." Never answer with bare numbers and never copy the same sentence for two markets.
+"view": one or two sentences on the whole table this hour: name the strongest and the weakest market with a number each. Answer JSON only.`;
 
 const pctStr = (x) => (x == null || !isFinite(x) ? 'n/a' : (x >= 0 ? '+' : '') + x.toFixed(2) + '%');
 function aiRsi(cs, n = 14) { const closes = cs.map((c) => c.c); return closes.length > n ? rsi14(closes) : null; }
@@ -57,13 +58,16 @@ async function aiDecide(env, D, book, h) {
   const parse = (row) => {
     const j = jp(row.output, null) || {}, buy = {}, sell = {};
     for (const x of (Array.isArray(j.sell) ? j.sell : [])) { const s = String(x.sym || '').toUpperCase(); if (book.pos[s] && x.why) sell[s] = cleanWhy(x.why); }
-    for (const x of (Array.isArray(j.buy) ? j.buy : []).slice(0, 2)) { const s = String(x.sym || '').toUpperCase(); if (AI_HERON.markets.includes(s) && !book.pos[s] && x.why) { const w = cleanWhy(x.why), v = cleanWhy(j.view); buy[s] = w.split(' ').length < 6 && v.includes(s) ? v : w; } }
-    return { buy, sell, ref: '#' + h };
+    const room = Math.max(0, 6 - Object.keys(book.pos).length + Object.keys(sell).length);
+    for (const x of (Array.isArray(j.buy) ? j.buy : []).slice(0, Math.min(2, room))) { const s = String(x.sym || '').toUpperCase(); if (AI_HERON.markets.includes(s) && !book.pos[s] && x.why) { const w = cleanWhy(x.why), v = cleanWhy(j.view); buy[s] = w.split(' ').length < 6 && v.includes(s) ? v : w; } }
+    const hold = {};
+    for (const x of (Array.isArray(j.hold) ? j.hold : [])) { const s = String(x.sym || '').toUpperCase(); if (book.pos[s] && !sell[s] && x.why) hold[s] = cleanWhy(x.why); }
+    return { buy, sell, hold, ref: '#' + h };
   };
   if (old) return parse(old);
   const snap = aiSnapshot(D, book, h);
   if (snap.syms.length < 6) return { buy: {}, sell: {}, ref: null };
-  const ai = await aiChat(env, [{ role: 'system', content: AI_SYS }, { role: 'user', content: snap.text }], { maxTokens: 420, temperature: 0.2, schema: AI_SCHEMA });
+  const ai = await aiChat(env, [{ role: 'system', content: AI_SYS }, { role: 'user', content: snap.text }], { maxTokens: 700, temperature: 0.3, schema: AI_SCHEMA });
   let out = ai ? ai.text : '';
   const m = out.match(/\{[\s\S]*\}/); out = m ? m[0] : out;
   const j = jp(out, null);
@@ -82,7 +86,7 @@ function aiSeedStmt(DB, S, now) {
 const aiCallOut = (r) => {
   const o = jp(r.output, {}) || {};
   return { hour: r.h, closedAt: r.h + HR, agent: r.agent, model: r.model, inputSha256: r.ihash, system: r.sys, input: r.input, output: o, view: o.view || null,
-    buy: (o.buy || []).map((x) => ({ sym: x.sym, why: x.why })), sell: (o.sell || []).map((x) => ({ sym: x.sym, why: x.why })), raw: r.raw, at: r.at };
+    hold: (o.hold || []).map((x) => ({ sym: x.sym, why: x.why })), buy: (o.buy || []).map((x) => ({ sym: x.sym, why: x.why })), sell: (o.sell || []).map((x) => ({ sym: x.sym, why: x.why })), raw: r.raw, at: r.at };
 };
 async function apiAiCalls(env, url) {
   const lim = Math.max(1, Math.min(72, Number(url.searchParams.get('limit')) || 24));

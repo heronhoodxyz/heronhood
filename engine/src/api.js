@@ -76,8 +76,17 @@ async function apiAgent(env, id) {
     const st = jp(a.st, {}), rule = jp(a.rule, null), row = agentRow(a, meta.S || {}, nowS());
     const trades = (tr.results || []).map(tradeOut);
     const minSeq = trades.length ? trades[trades.length - 1].seq : null;
+    let ai;
+    if (rule && rule.ai) {
+      const [dc, n] = await Promise.all([
+        env.DB.prepare('SELECT h, agent, model, sys, input, ihash, output, raw, at FROM ai_calls ORDER BY h DESC LIMIT 6').all(),
+        env.DB.prepare('SELECT COUNT(*) AS n FROM ai_calls').first(),
+      ]);
+      ai = { model: AI_BIG, decisions: n ? n.n : 0, every: 'hour', all: '/api/ai/calls',
+        latest: (dc.results || []).map(aiCallOut).map((c) => ({ hour: c.hour, view: c.view, hold: c.hold, sell: c.sell, buy: c.buy, inputSha256: c.inputSha256, call: '/api/ai/calls/' + c.hour })) };
+    }
     return {
-      paper: true, note: PAPER_NOTE, agent: { ...row, rule, plain: rule ? (rule.ai ? AI_PLAIN : HERON.rulePlain(rule)) : null },
+      paper: true, note: PAPER_NOTE, agent: { ...row, rule, plain: rule ? (rule.ai ? AI_PLAIN : HERON.rulePlain(rule)) : null }, ...(ai ? { ai } : {}),
       equity: st.curve || [], trades, nextBefore: minSeq && minSeq > 1 ? minSeq : null,
       chain: { length: st.seq || 0, head: st.head || HERON.GENESIS, genesis: HERON.GENESIS },
     };
