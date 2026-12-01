@@ -337,11 +337,16 @@ async function deskOut(env) {
     };
   });
 }
+// a Night fill quotes the model's own reason and names its decision hour: label it as an AI decision and link the stored call
+const AI_FILL = /The AI heron (?:bought|sold): "([^"]*)"/, AI_REF = /Decision #(\d{10})/;
 function tradeOut(r) {
+  const aq = AI_FILL.exec(r.reason || ''), ah = AI_REF.exec(r.reason || '');
   return {
     id: r.agent + '.' + r.seq, agent: r.agent, seq: r.seq, mode: r.mode, sym: r.sym, marketId: r.mid, side: r.side, kind: r.kind, hour: r.h,
     price: r.price, qty: r.qty, value: r.value, fee: r.fee, pnl: r.pnl, pnlPct: r.pnl_pct, holdHours: r.hold, cash: r.cash,
-    reason: r.say || r.reason, reasonSource: r.say ? 'ai' : 'template', template: r.reason,
+    reason: r.say || r.reason, reasonSource: r.say || aq ? 'ai' : 'template', template: r.reason,
+    ...(aq ? { decidedBy: 'ai', aiWhy: aq[1], decision: ah ? { hour: Number(ah[1]), model: AI_BIG, call: '/api/ai/calls/' + ah[1] } : null,
+      reasonNote: 'The quoted words are the model\'s own reason from that hourly decision (input, sha256 and raw answer at decision.call). Price, size, stop and target around them are filled in by the engine.' } : {}),
     candle: { market_id: r.mid, t: r.h, field: r.field === 'c' ? 'c' : r.field }, entry: r.ent, hash: r.hash, prevHash: r.prev, recordedAt: r.rec,
   };
 }

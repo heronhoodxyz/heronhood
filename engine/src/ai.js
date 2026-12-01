@@ -22,8 +22,10 @@ Once an hour you get a snapshot of 12 markets computed from closed 1h candles, a
 - sell: which of YOUR open positions to close now (only symbols you hold),
 - buy: at most 2 markets to open now (only symbols from the table that you do not hold), or none.
 Every new position is 10% of the book with a fixed 3% stop, 6% target and 48-hour limit; you do not set sizes or levels.
-Be selective, but be consistent: if your view names a market with a clear setup (trend with room to run, or a stretched move likely to revert) and you have cash, buy it; if nothing is clear, buy nothing and say so in the view.
-"why": max 18 words, plain English, only facts from the snapshot. "view": one sentence on the market. Answer JSON only.`;
+Be selective, but be consistent: if your view names a market with a clear setup (trend with room to run, or a stretched move likely to revert) and you have cash, buy it.
+An empty buy list should not be your default: when you hold fewer than 3 positions and have cash, look for the best one or two setups (for example above EMA20 with RSI14 between 50 and 70 and room left in the 24h range, or RSI14 under 30 near the bottom of the range) and buy them. Buy nothing only when no market fits, and then say why in the view.
+Sell a position when its setup is gone (for example it fell below EMA20 with a weak RSI14), not just because it moved a little.
+"why": 10 to 20 words, plain English, your own reasoning, naming at least two numbers from the snapshot (RSI14, 1h/6h/24h change, range position). "view": one sentence on the market with at least one number. Answer JSON only.`;
 
 const pctStr = (x) => (x == null || !isFinite(x) ? 'n/a' : (x >= 0 ? '+' : '') + x.toFixed(2) + '%');
 function aiRsi(cs, n = 14) { const closes = cs.map((c) => c.c); return closes.length > n ? rsi14(closes) : null; }
@@ -47,7 +49,7 @@ function aiSnapshot(D, book, h) {
     `Markets (symbol | last close | 1h | 6h | 24h | RSI14 | where in the 24h range, 0%=low 100%=high | vs EMA20):\n${lines.join('\n')}`;
   return { text, syms: have };
 }
-const cleanWhy = (s) => String(s || '').replace(/["“”\n\r]/g, '').replace(/\s+/g, ' ').trim().slice(0, 140);
+const cleanWhy = (s) => String(s || '').replace(/["“”\n\r]/g, '').replace(/\s+/g, ' ').trim().slice(0, 180);
 // one decision per hour, stored before use; a later tick for the same hour reuses it (no second model call)
 async function aiDecide(env, D, book, h) {
   const DB = env.DB;
