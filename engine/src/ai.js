@@ -25,7 +25,7 @@ Every new position is 10% of the book with a fixed 3% stop, 6% target and 48-hou
 Be selective, but be consistent: if your view names a market with a clear setup (trend with room to run, or a stretched move likely to revert) and you have cash, buy it.
 An empty buy list should not be your default: when you hold fewer than 3 positions and have cash, look for the best one or two setups (for example above EMA20 with RSI14 between 50 and 70 and room left in the 24h range, or RSI14 under 30 near the bottom of the range) and buy them. Buy nothing only when no market fits, and then say why in the view.
 Sell a position when its setup is gone (for example it fell below EMA20 with a weak RSI14), not just because it moved a little.
-"why": 10 to 20 words, plain English, your own reasoning, naming at least two numbers from the snapshot (RSI14, 1h/6h/24h change, range position). "view": one sentence on the market with at least one number. Answer JSON only.`;
+"why": one full sentence of 10 to 20 words in plain English: your own reasoning, naming at least two numbers from the snapshot (RSI14, 1h/6h/24h change, range position). Example: "RSI14 is 39 and it sits at 24% of its 24h range, so a bounce toward EMA20 looks likely." Never answer with bare numbers. "view": one sentence on the market with at least one number. Answer JSON only.`;
 
 const pctStr = (x) => (x == null || !isFinite(x) ? 'n/a' : (x >= 0 ? '+' : '') + x.toFixed(2) + '%');
 function aiRsi(cs, n = 14) { const closes = cs.map((c) => c.c); return closes.length > n ? rsi14(closes) : null; }
@@ -57,7 +57,7 @@ async function aiDecide(env, D, book, h) {
   const parse = (row) => {
     const j = jp(row.output, null) || {}, buy = {}, sell = {};
     for (const x of (Array.isArray(j.sell) ? j.sell : [])) { const s = String(x.sym || '').toUpperCase(); if (book.pos[s] && x.why) sell[s] = cleanWhy(x.why); }
-    for (const x of (Array.isArray(j.buy) ? j.buy : []).slice(0, 2)) { const s = String(x.sym || '').toUpperCase(); if (AI_HERON.markets.includes(s) && !book.pos[s] && x.why) buy[s] = cleanWhy(x.why); }
+    for (const x of (Array.isArray(j.buy) ? j.buy : []).slice(0, 2)) { const s = String(x.sym || '').toUpperCase(); if (AI_HERON.markets.includes(s) && !book.pos[s] && x.why) { const w = cleanWhy(x.why), v = cleanWhy(j.view); buy[s] = w.split(' ').length < 6 && v.includes(s) ? v : w; } }
     return { buy, sell, ref: '#' + h };
   };
   if (old) return parse(old);
